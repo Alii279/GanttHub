@@ -3,10 +3,9 @@ import javax.swing.*;
 import javax.swing.border.Border;
 
 public class userInterface2 {
+    public static void createAndShowGUI() {
 
-    private static void createAndShowGUI() {
-
-        JFrame jFrame = new JFrame("Hello World Swing Example");
+        JFrame jFrame = new JFrame("Example Welcome Screen");
         jFrame.setLayout(new FlowLayout());
         jFrame.setSize(1000, 600);
         jFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -22,14 +21,6 @@ public class userInterface2 {
 
         jFrame.add(label);
         jFrame.setVisible(true);
-        
     }
-
-    }
-  
-
-    
-  public static void main(String[] args) {
-    createAndShowGUI();
-  }
 }
+  
