@@ -16,7 +16,8 @@ public class userInterface {
         label.setBorder(border);
         label.setPreferredSize(new Dimension(150, 100));
 
-        label.setText("Hello World Swing");
+
+      // label.setText("test"); if you want to change text later.
         label.setHorizontalAlignment(JLabel.CENTER);
         label.setVerticalAlignment(JLabel.CENTER);
 
