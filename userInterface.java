@@ -16,6 +16,9 @@ public class userInterface {
         label.setBorder(border);
         label.setPreferredSize(new Dimension(150, 100));
 
+        //Creating a login button
+        JButton login = new JButton("Login");
+        login.setBounds(200,100,100,50);
 
       // label.setText("test"); if you want to change text later.
         label.setHorizontalAlignment(JLabel.CENTER);
