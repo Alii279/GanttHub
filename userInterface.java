@@ -4,40 +4,35 @@ import javax.swing.border.Border;
 
 public class userInterface {
 
-    private static void createAndShowGUI() {
+    private JButton login;
 
-        JFrame jFrame = new JFrame("Hello World Swing Example");
+    private void createAndShowGUI() {
+
+        JFrame jFrame = new JFrame("Example UI");
         jFrame.setLayout(new FlowLayout());
         jFrame.setSize(500, 360);
         jFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        JLabel label = new JLabel("Hello World Swing");
+        JLabel label = new JLabel("Welcome to Project Management");
         Border border = BorderFactory.createLineBorder(Color.BLACK);
         label.setBorder(border);
         label.setPreferredSize(new Dimension(150, 100));
 
         //Creating a login button
-        JButton login = new JButton("Login");
+        login = new JButton("Login");
         login.setBounds(200,100,100,50);
-        login.addActionListener(this);
+        login.addActionListener(listener -> userInterface2.createAndShowGUI());
       // label.setText("test"); if you want to change text later.
         label.setHorizontalAlignment(JLabel.CENTER);
         label.setVerticalAlignment(JLabel.CENTER);
 
         jFrame.add(label);
-        jFrame.setVisible(true);
-        
+        jFrame.add(login);
+        jFrame.setVisible(true);  
     }
-
-    private void actionPerformed(ActionEvent e) {
-      if (e.getSource() == button) {
-        userinterface2.goToJlabel2();
-      }
-    }
-  
-
     
   public static void main(String[] args) {
-    createAndShowGUI();
+    userInterface a = new userInterface();
+    a.createAndShowGUI();
   }
 }
