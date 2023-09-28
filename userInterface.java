@@ -1,10 +1,14 @@
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.Border;
+import java.util.*;
 
 public class userInterface {
 
     private JButton login;
+
+    // A dictionary 'tasks'  where the key is a string that has a task and the value is a list of Strings containing the sub steps for the task
+    private Map<Integer, String> tasks = new HashMap<>();
 
     private void createAndShowGUI() {
 
@@ -21,18 +25,48 @@ public class userInterface {
         //Creating a login button
         login = new JButton("Login");
         login.setBounds(200,100,100,50);
-        login.addActionListener(listener -> userInterface2.createAndShowGUI());
-      // label.setText("test"); if you want to change text later.
+        
+        // when u press the button, a new jFrame is created
+        login.addActionListener(listener -> createTask());
+
+        // label.setText("test"); if you want to change text later.
         label.setHorizontalAlignment(JLabel.CENTER);
         label.setVerticalAlignment(JLabel.CENTER);
 
         jFrame.add(label);
         jFrame.add(login);
-        jFrame.setVisible(true);  
+        jFrame.setVisible(true);
     }
-    
-  public static void main(String[] args) {
-    userInterface a = new userInterface();
-    a.createAndShowGUI();
-  }
+
+    public void createTask() {
+
+        JFrame frame = new JFrame("Task List");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(400, 300);
+
+        JPanel panel = new JPanel();
+        panel.setLayout(new BorderLayout());
+
+
+        JTextField taskInput = new JTextField();
+        JButton addTask = new JButton("Add Task");
+        JTextArea taskList = new JTextArea();
+        taskList.setEditable(false);
+
+
+        panel.add(taskInput, BorderLayout.NORTH);
+        panel.add(addTask, BorderLayout.CENTER);
+        panel.add(new JScrollPane(taskList), BorderLayout.SOUTH);
+
+        frame.getContentPane().add(panel);
+        frame.setVisible(true);
+        }
+
+
+    // helper function for 'create task' function
+
+    public static void main(String[] args) {
+        test a = new test();
+        a.createAndShowGUI();
+    }
 }
