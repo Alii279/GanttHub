@@ -66,7 +66,7 @@ public class userInterface {
     // helper function for 'create task' function
 
     public static void main(String[] args) {
-        test a = new test();
+        userInterface a = new test();
         a.createAndShowGUI();
     }
 }
