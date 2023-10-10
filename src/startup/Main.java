@@ -1,8 +1,21 @@
 package startup;
 
-import javax.swing.JFrame;
+import UI.MainScreen.MainFrame;
+
+import javax.swing.*;
+import java.awt.*;
+
 public class Main {
     public static void main(String[] args) {
-        //first screen goes here
+
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new MainFrame();
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
+            frame.setMinimumSize(new Dimension(MainFrame.DEFAULT_WIDTH, MainFrame.DEFAULT_HEIGHT));
+            frame.setVisible(true);
+        });
+
+        //TODO find nice icon
     }
 }
