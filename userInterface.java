@@ -5,7 +5,7 @@ import java.util.*;
 
 public class userInterface {
 
-    private JButton login;
+    private JButton AddTask;
 
     // A dictionary 'tasks'  where the key is a string that has a task and the value is a list of Strings containing the sub steps for the task
     private Map<Integer, String> tasks = new HashMap<>();
@@ -22,19 +22,19 @@ public class userInterface {
         label.setBorder(border);
         label.setPreferredSize(new Dimension(150, 100));
 
-        //Creating a login button
-        login = new JButton("Login");
-        login.setBounds(200,100,100,50);
+        //Creating an AddTask button
+        AddTask = new JButton("AddTask");
+        AddTask.setBounds(200,100,100,50);
         
         // when u press the button, a new jFrame is created
-        login.addActionListener(listener -> createTask());
+        AddTask.addActionListener(listener -> createTask());
 
         // label.setText("test"); if you want to change text later.
         label.setHorizontalAlignment(JLabel.CENTER);
         label.setVerticalAlignment(JLabel.CENTER);
 
         jFrame.add(label);
-        jFrame.add(login);
+        jFrame.add(AddTask);
         jFrame.setVisible(true);
     }
 
