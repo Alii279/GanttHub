@@ -1,3 +1,5 @@
+package UI.Components;
+
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.Border;
@@ -53,6 +55,7 @@ public class userInterface {
         JTextArea taskList = new JTextArea();
         taskList.setEditable(false);
 
+        //TODO -- create add task command
 
         panel.add(taskInput, BorderLayout.NORTH);
         panel.add(addTask, BorderLayout.CENTER);
@@ -66,7 +69,7 @@ public class userInterface {
     // helper function for 'create task' function
 
     public static void main(String[] args) {
-        userInterface a = new test();
-        a.createAndShowGUI();
+//        userInterface a = new test(); //test is not defined
+//        a.createAndShowGUI();
     }
 }
