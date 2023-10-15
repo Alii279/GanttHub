@@ -7,14 +7,14 @@ public class Task {
 
 
     //region private members
-    static int taskCount = 0; //this is going to be tricky when loading a file ugh
-    int taskID;
-    String description;
-    Dictionary<Integer, Task> subTasks;
-    int priority;
-    List<Object> assignees;
+    private static int taskCount = 0; //this is going to be tricky when loading a file ugh
+    private int taskID;
+    private String description;
+    private Dictionary<Integer, Task> subTasks;
+    private int priority;
+    private List<Object> assignees;
 
-    List<Object> ressources;
+    private List<Object> resources;
     //resources
     //todo okay but how --some container
 
@@ -31,7 +31,7 @@ public class Task {
         this.priority = priority;
         subTasks = new Hashtable<>();
         assignees = new ArrayList<>();
-        ressources = new ArrayList<>();
+        resources = new ArrayList<>();
 
     }
 
@@ -83,6 +83,16 @@ public class Task {
         return t;
     }
 
+    public void setTaskID(int id) {
+        this.taskID = id;
+    }
+
+    public void setAssignees(String member) {
+        assignees.add(member);
+    }
+    //endregion
+
+    //methods to remove a subtask
     /**
      * Remove subtask of subID from this task
      * @param subID
@@ -103,4 +113,44 @@ public class Task {
 
 
     //endregion
+    public static void main(String[] args) {
+        Task a = new Task();
+        //test adding a description
+        a.setDescription("Make Bread");
+        if (!a.description.equals("Make Bread"))
+            System.out.println("Error in setDescription: task was not assigned a description");
+
+        //test adding an id
+        a.setTaskID(2);
+        if (a.taskID != 2)
+            System.out.println("Error in setTaskID: task was not assigned an ID");
+
+        //test adding a priority
+        a.setPriority(3);
+        if (a.priority != 3)
+            System.out.println("Error in setPriority: task was not assigned a description");
+
+        //test adding a member
+        a.setAssignees("Anonymous member");
+        if (!a.assignees.get(0).equals("Anonymous member"))
+            System.out.println("Error in setDescription: task was not assigned a description");
+
+        //test adding a description
+        a.setDescription("Make Bread");
+        if (!a.getDescription().equals("Make Bread"))
+            System.out.println("Error in setDescription: task was not assigned a description");
+
+        //test adding a subtask
+        Task b = new Task();
+        b.setDescription("Gather ingredients");
+        a.addSubTask(b);
+        if (a.subTasks.isEmpty())
+            System.out.println("Error in addSubTask: subtask was not added");
+
+        //test removing a subtask with task name
+        a.removeSubTask(b);
+        if (!a.subTasks.isEmpty())
+            System.out.println("Error in removeSubTask: task was not removed");
+
+    }
 }
