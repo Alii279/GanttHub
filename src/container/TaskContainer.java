@@ -1,4 +1,6 @@
-package entities;
+package container;
+
+import entities.Task;
 
 import java.util.Dictionary;
 import java.util.Hashtable;
