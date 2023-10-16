@@ -13,10 +13,11 @@ public class Task {
     private Dictionary<Integer, Task> subTasks;
     private int priority;
     private List<Object> assignees;
-
     private List<Object> resources;
     //resources
     //todo okay but how --some container
+
+    private boolean completed;
 
 
     //endregion
@@ -29,6 +30,7 @@ public class Task {
 
         this.description = description;
         this.priority = priority;
+        this.completed = false;
         subTasks = new Hashtable<>();
         assignees = new ArrayList<>();
         resources = new ArrayList<>();
@@ -64,6 +66,8 @@ public class Task {
         return taskID;
     }
 
+    public boolean status() { return completed; }
+
     //endregion
 
 
@@ -90,6 +94,11 @@ public class Task {
     public void setAssignees(String member) {
         assignees.add(member);
     }
+
+    public void setCompleted(boolean completed) {
+        this.completed = completed;
+    }
+
     //endregion
 
     //methods to remove a subtask
@@ -113,6 +122,9 @@ public class Task {
 
 
     //endregion
+
+
+    //region Testing
     public static void main(String[] args) {
         Task a = new Task();
         //test adding a description
@@ -153,4 +165,5 @@ public class Task {
             System.out.println("Error in removeSubTask: task was not removed");
 
     }
+    //endregion
 }
