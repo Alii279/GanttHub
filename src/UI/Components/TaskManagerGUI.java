@@ -1,10 +1,15 @@
 package UI.Components;
 import container.TaskContainer;
+import entities.Task;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import startup.Main;
 
 public class TaskManagerGUI {
 
+    private TaskContainer taskList;
     private JTextArea taskTextArea;
     private JTextField titleField;
     private JTextArea descriptionArea;
@@ -23,7 +28,7 @@ public class TaskManagerGUI {
         titleField = new JTextField(20);
         descriptionArea = new JTextArea(5, 20);
         JButton addButton = new JButton("Add Task");
-
+        addButton.addActionListener(new AddTaskListener());
         inputPanel.add(new JLabel("Title:"));
         inputPanel.add(titleField);
         inputPanel.add(new JLabel("Description:"));
@@ -33,6 +38,27 @@ public class TaskManagerGUI {
 
         frame.pack();
         frame.setVisible(true);
+    }
+
+
+    private class AddTaskListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            String title = titleField.getText();
+            String description = descriptionArea.getText();
+            addTask(title, description);
+            titleField.setText("");
+            descriptionArea.setText("");
+            //updateTaskList();
+        }
+    }
+
+    public void addTask(String title, String description) {
+        Task newTask = new Task(title, 0);
+        if (Main.ProjectTasks == null){
+            Main.ProjectTasks = new TaskContainer();
+        }
+        Main.ProjectTasks.addTask(newTask);
     }
 
     public static void main(String[] args) {
