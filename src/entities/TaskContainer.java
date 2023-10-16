@@ -22,6 +22,8 @@ public class TaskContainer {
         return t;
     }
 
+    public int size() {return size;}
+
     public Task removeTask(int subID)
     {
         Task t = tasks.get(subID);
