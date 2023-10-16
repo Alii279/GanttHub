@@ -19,6 +19,7 @@ public class Task {
 
     private boolean completed;
 
+    private String title;
 
     //endregion
 
@@ -68,6 +69,10 @@ public class Task {
 
     public boolean status() { return completed; }
 
+    public String getTitle() {
+        return title;
+    }
+
     //endregion
 
 
@@ -93,6 +98,10 @@ public class Task {
 
     public void setAssignees(String member) {
         assignees.add(member);
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     public void setCompleted(boolean completed) {
