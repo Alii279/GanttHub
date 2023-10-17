@@ -24,11 +24,12 @@ public class Task {
     //endregion
 
     //region Constructor
-    public Task(String description, int priority) {
+    public Task(String title, String description, int priority) {
 
         this.taskID = taskCount;
         taskCount++;
 
+        this.title = title;
         this.description = description;
         this.priority = priority;
         this.completed = false;
@@ -40,7 +41,7 @@ public class Task {
 
     public Task()
     {
-        this("", 1);
+        this("","", 1);
     }
 
     //endregion

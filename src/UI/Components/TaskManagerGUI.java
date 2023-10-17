@@ -9,7 +9,6 @@ import startup.Main;
 
 public class TaskManagerGUI {
 
-    private TaskContainer taskList;
     private JTextArea taskTextArea;
     private JTextField titleField;
     private JTextArea descriptionArea;
@@ -29,10 +28,14 @@ public class TaskManagerGUI {
         descriptionArea = new JTextArea(5, 20);
         JButton addButton = new JButton("Add Task");
         addButton.addActionListener(new AddTaskListener());
+
+        // user to add Title:
         inputPanel.add(new JLabel("Title:"));
         inputPanel.add(titleField);
+        // user to add Description:
         inputPanel.add(new JLabel("Description:"));
         inputPanel.add(descriptionArea);
+        // "Add Task" Button
         inputPanel.add(addButton);
         frame.add(inputPanel, BorderLayout.SOUTH);
 
@@ -54,7 +57,7 @@ public class TaskManagerGUI {
     }
 
     public void addTask(String title, String description) {
-        Task newTask = new Task(title, 0);
+        Task newTask = new Task(title, description, 0);
         if (Main.ProjectTasks == null){
             Main.ProjectTasks = new TaskContainer();
         }
@@ -65,7 +68,7 @@ public class TaskManagerGUI {
         taskTextArea.setText("");
         for (int i = 0; i < Main.ProjectTasks.size(); i++) {
             Task task = Main.ProjectTasks.getTask(i);
-            taskTextArea.append("Task " + (i + 1) + ": " + task.getTaskID() +
+            taskTextArea.append("Task " + (i + 1) + ": " + task.getTitle() +
                     "\nDescription: " + task.getDescription() + "\n\n");
         }
     }
