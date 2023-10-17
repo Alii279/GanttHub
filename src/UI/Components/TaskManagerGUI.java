@@ -12,9 +12,10 @@ public class TaskManagerGUI {
     private JTextArea taskTextArea;
     private JTextField titleField;
     private JTextArea descriptionArea;
+    private JFrame frame;
 
     public TaskManagerGUI() {
-        JFrame frame = new JFrame("Task Manager");
+        frame = new JFrame("Task Manager");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
 
@@ -23,6 +24,7 @@ public class TaskManagerGUI {
         JScrollPane scrollPane = new JScrollPane(taskTextArea);
         frame.add(scrollPane, BorderLayout.CENTER);
 
+        // Button for the user to Add the title and description that they wrote.
         JPanel inputPanel = new JPanel();
         titleField = new JTextField(20);
         descriptionArea = new JTextArea(5, 20);
