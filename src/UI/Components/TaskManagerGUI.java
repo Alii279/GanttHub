@@ -12,6 +12,8 @@ public class TaskManagerGUI {
     private JTextArea taskTextArea;
     private JTextField titleField;
     private JTextArea descriptionArea;
+
+    private JPanel inputPanel;
     private JFrame frame;
 
     public TaskManagerGUI() {
@@ -21,15 +23,21 @@ public class TaskManagerGUI {
 
         taskTextArea = new JTextArea(15, 40);
         taskTextArea.setEditable(false);
+
+        // let user scroll up and down, left and right.
         JScrollPane scrollPane = new JScrollPane(taskTextArea);
         frame.add(scrollPane, BorderLayout.CENTER);
 
         // Button for the user to Add the title and description that they wrote.
-        JPanel inputPanel = new JPanel();
+        inputPanel = new JPanel();
         titleField = new JTextField(20);
         descriptionArea = new JTextArea(5, 20);
         JButton addButton = new JButton("Add Task");
         addButton.addActionListener(new AddTaskListener());
+
+        // Button to remove title and description that the user wrote
+        JButton removeButton = new JButton("X");
+        removeButton.removeActionListener(new RemoveTaskListener());
 
         // user to add Title:
         inputPanel.add(new JLabel("Title:"));
@@ -58,16 +66,41 @@ public class TaskManagerGUI {
         }
     }
 
+    private class RemoveTaskListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            String title = titleField.getText();
+            String description = descriptionArea.getText();
+            addTask(title, description);
+            titleField.setText("");
+            descriptionArea.setText("");
+            updateTaskList();
+        }
+    }
+
+
     public void addTask(String title, String description) {
         Task newTask = new Task(title, description, 0);
         if (Main.ProjectTasks == null){
             Main.ProjectTasks = new TaskContainer();
         }
+
         Main.ProjectTasks.addTask(newTask);
+    }
+
+    /**
+     * function removes a task and updates the taskList in RemoveTaskListener()
+     * @param task the task that the user wants to remove
+     */
+    public void removeTask(Task task){
+        if (Main.ProjectTasks != null){
+            Main.ProjectTasks.removeTask(task);
+        }
     }
 
     public void updateTaskList() {
         taskTextArea.setText("");
+
         for (int i = 0; i < Main.ProjectTasks.size(); i++) {
             Task task = Main.ProjectTasks.getTask(i);
             taskTextArea.append("Task " + (i + 1) + ": " + task.getTitle() +

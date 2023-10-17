@@ -21,9 +21,6 @@ public class addTask extends AbstractAction {
         String description = "Task description";
         taskManager.addTask(task, description);
 
-        if (Main.ProjectTasks == null){
-            Main.ProjectTasks = new TaskContainer();
-        }
         // Update the task list in the GUI
         taskManager.updateTaskList();
     }
