@@ -37,6 +37,10 @@ public class TaskContainer {
         return t;
     }
 
+    public Task getTask(int index){
+        return tasks.get(index);
+    }
+
     public Task removeTask(Task t)
     {
         return removeTask(t.getTaskID());

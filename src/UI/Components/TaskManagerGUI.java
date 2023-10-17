@@ -49,7 +49,7 @@ public class TaskManagerGUI {
             addTask(title, description);
             titleField.setText("");
             descriptionArea.setText("");
-            //updateTaskList();
+            updateTaskList();
         }
     }
 
@@ -59,6 +59,15 @@ public class TaskManagerGUI {
             Main.ProjectTasks = new TaskContainer();
         }
         Main.ProjectTasks.addTask(newTask);
+    }
+
+    public void updateTaskList() {
+        taskTextArea.setText("");
+        for (int i = 0; i < Main.ProjectTasks.size(); i++) {
+            Task task = Main.ProjectTasks.getTask(i);
+            taskTextArea.append("Task " + (i + 1) + ": " + task.getTaskID() +
+                    "\nDescription: " + task.getDescription() + "\n\n");
+        }
     }
 
     public static void main(String[] args) {

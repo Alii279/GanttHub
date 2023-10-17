@@ -25,6 +25,6 @@ public class addTask extends AbstractAction {
             Main.ProjectTasks = new TaskContainer();
         }
         // Update the task list in the GUI
-        //taskManager.updateTaskList();
+        taskManager.updateTaskList();
     }
 }
