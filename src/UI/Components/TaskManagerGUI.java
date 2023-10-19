@@ -14,6 +14,7 @@ public class TaskManagerGUI {
     private JTextArea taskTextArea;
     private JTextField titleField;
     private JTextArea descriptionArea;
+    private JTextArea memberTextArea;
 
     /**
      * Constructor for the task manager
@@ -30,17 +31,25 @@ public class TaskManagerGUI {
         frame.add(scrollPane, BorderLayout.CENTER);
 
         JPanel inputPanel = new JPanel();
+
+
         titleField = new JTextField(20);
-        descriptionArea = new JTextArea(5, 20);
-        JButton addButton = new JButton("Add Task");
-        addButton.addActionListener(new AddTaskListener());
         inputPanel.add(new JLabel("Title:"));
         inputPanel.add(titleField);
+
+        descriptionArea = new JTextArea(5, 20);
         inputPanel.add(new JLabel("Description:"));
         inputPanel.add(descriptionArea);
-        inputPanel.add(addButton);
-        frame.add(inputPanel, BorderLayout.SOUTH);
 
+        JButton memberButton = new JButton("Add Members");
+        memberButton.addActionListener(new AddMemberListener());
+        inputPanel.add(memberButton);
+
+        JButton addButton = new JButton("Add Task");
+        addButton.addActionListener(new AddTaskListener());
+        inputPanel.add(addButton);
+
+        frame.add(inputPanel, BorderLayout.SOUTH);
         frame.pack();
         frame.setVisible(true);
     }
@@ -58,6 +67,44 @@ public class TaskManagerGUI {
             titleField.setText("");
             descriptionArea.setText("");
             updateTaskList();
+        }
+    }
+
+    private class AddMemberListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            JFrame frame = new JFrame("Add members");
+            frame.setLayout(new BorderLayout());
+
+            memberTextArea = new JTextArea(15, 40);
+            memberTextArea.setEditable(false);
+            JScrollPane scrollPane = new JScrollPane(memberTextArea);
+            frame.add(scrollPane, BorderLayout.CENTER);
+
+            JPanel inputPanel = new JPanel();
+
+            JTextField addNameField = new JTextField(20);
+            inputPanel.add(new JLabel("Name:"));
+            inputPanel.add(addNameField);
+
+            JTextArea addRoleArea = new JTextArea(5, 20);
+            inputPanel.add(new JLabel("Role:"));
+            inputPanel.add(addRoleArea);
+
+            JButton addNewMember = new JButton("Add This Member");
+            addNewMember.addActionListener(new AddNewMemberListener());
+            inputPanel.add(addNewMember);
+
+            frame.add(inputPanel, BorderLayout.SOUTH);
+            frame.pack();
+            frame.setVisible(true);
+        }
+    }
+
+    private class AddNewMemberListener implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            memberTextArea.append("Member:\n");
         }
     }
 
@@ -90,6 +137,7 @@ public class TaskManagerGUI {
      */
     public void updateTaskList() {
         taskTextArea.setText("");
+
         for (int i = 0; i < Main.ProjectTasks.size(); i++) {
             Task task = Main.ProjectTasks.getTask(i);
             taskTextArea.append("   Is Completed?\nTask " + (i + 1) + ": " + task.getTaskID() +
@@ -97,7 +145,7 @@ public class TaskManagerGUI {
             JCheckBox checkBox = new JCheckBox("Complete Task");
             checkBox.addActionListener(new CompleteTaskListener(task));
             checkBox.setSize(20, 20);
-            taskTextArea.add(checkBox);
+            taskTextArea.add(checkBox,i);
         }
     }
 
