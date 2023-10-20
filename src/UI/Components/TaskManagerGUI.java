@@ -2,7 +2,6 @@ package UI.Components;
 import container.TaskContainer;
 import entities.Task;
 import javax.swing.*;
-import javax.swing.plaf.basic.BasicBorders;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -14,7 +13,6 @@ public class TaskManagerGUI {
     private JTextArea taskTextArea;
     private JTextField titleField;
     private JTextArea descriptionArea;
-    private JTextArea memberTextArea;
 
     /**
      * Constructor for the task manager
@@ -73,38 +71,8 @@ public class TaskManagerGUI {
     private class AddMemberListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-            JFrame frame = new JFrame("Add members");
-            frame.setLayout(new BorderLayout());
-
-            memberTextArea = new JTextArea(15, 40);
-            memberTextArea.setEditable(false);
-            JScrollPane scrollPane = new JScrollPane(memberTextArea);
-            frame.add(scrollPane, BorderLayout.CENTER);
-
-            JPanel inputPanel = new JPanel();
-
-            JTextField addNameField = new JTextField(20);
-            inputPanel.add(new JLabel("Name:"));
-            inputPanel.add(addNameField);
-
-            JTextArea addRoleArea = new JTextArea(5, 20);
-            inputPanel.add(new JLabel("Role:"));
-            inputPanel.add(addRoleArea);
-
-            JButton addNewMember = new JButton("Add This Member");
-            addNewMember.addActionListener(new AddNewMemberListener());
-            inputPanel.add(addNewMember);
-
-            frame.add(inputPanel, BorderLayout.SOUTH);
-            frame.pack();
-            frame.setVisible(true);
-        }
-    }
-
-    private class AddNewMemberListener implements ActionListener {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            memberTextArea.append("Member:\n");
+            AddMember member = new AddMember();
+            member.setFrame();
         }
     }
 
@@ -154,3 +122,4 @@ public class TaskManagerGUI {
     }
 
 }
+
