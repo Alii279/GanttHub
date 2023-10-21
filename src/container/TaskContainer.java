@@ -1,4 +1,6 @@
-package entities;
+package container;
+
+import entities.Task;
 
 import java.util.Dictionary;
 import java.util.Hashtable;
@@ -38,6 +40,10 @@ public class TaskContainer {
     public Task removeTask(Task t)
     {
         return removeTask(t.getTaskID());
+    }
+
+    public Task getTask(int i) {
+        return tasks.get(i);
     }
 
     //TODO add tests if time

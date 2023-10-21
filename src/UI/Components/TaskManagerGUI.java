@@ -99,27 +99,3 @@ public class TaskManagerGUI {
         }
         Main.ProjectTasks.addTask(newTask);
     }
-
-    /**
-     * updates the task list with the new task
-     */
-    public void updateTaskList() {
-        taskTextArea.setText("");
-
-        for (int i = 0; i < Main.ProjectTasks.size(); i++) {
-            Task task = Main.ProjectTasks.getTask(i);
-            taskTextArea.append("   Is Completed?\nTask " + (i + 1) + ": " + task.getTaskID() +
-                    "\nDescription: " + task.getDescription() + "\n\n");
-            JCheckBox checkBox = new JCheckBox("Complete Task");
-            checkBox.addActionListener(new CompleteTaskListener(task));
-            checkBox.setSize(20, 20);
-            taskTextArea.add(checkBox,i);
-        }
-    }
-
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new TaskManagerGUI());
-    }
-
-}
-

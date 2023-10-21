@@ -1,11 +1,14 @@
 package startup;
 
 import UI.MainScreen.MainFrame;
+import container.TaskContainer;
 
 import javax.swing.*;
 import java.awt.*;
 
 public class Main {
+    public static TaskContainer ProjectTasks;
+
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {
