@@ -1,7 +1,12 @@
 package UI.Components;
 
+import commands.AddResource;
+import entities.Resource;
+
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class AddResourcePanel extends JPanel {
 
@@ -30,6 +35,8 @@ public class AddResourcePanel extends JPanel {
      */
     JButton addResourceBtn;
 
+    static int id = 0;
+
     private void initialize()
     {
         nameTF = new JTextField(10);
@@ -37,6 +44,25 @@ public class AddResourcePanel extends JPanel {
         useCostTF = new JTextField(10);
         descriptionTA = new JTextArea(5, 12);
         addResourceBtn = new JButton("Add Resource to project");
+
+        addResourceBtn.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+                //Create resource object and save it to project resources
+                Runnable addResource = new AddResource(
+                        new Resource(
+                                nameTF.getText(),
+                                AddResourcePanel.id,
+                                Integer.valueOf(costTF.getText()),
+                                Integer.valueOf(useCostTF.getText()),
+                                descriptionTA.getText()
+                        )
+                );
+                AddResourcePanel.id++;
+                addResource.run();
+            }
+        });
 
         JPanel panel = new JPanel();
         panel.add(new JLabel("Name:"));
