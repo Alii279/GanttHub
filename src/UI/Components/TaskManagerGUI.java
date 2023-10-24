@@ -1,24 +1,32 @@
 package UI.Components;
+import commands.addMember;
 import container.TaskContainer;
+import entities.Member;
 import entities.Task;
 import javax.swing.*;
+import javax.swing.text.WrappedPlainView;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+
 import startup.Main;
 
 public class TaskManagerGUI {
 
     private TaskContainer taskList;
     private JTextArea taskTextArea;
-    private JTextField titleField;
-    private JTextArea descriptionArea;
+    private JPanel taskOptionsArea;
 
     /**
      * Constructor for the task manager
      * Creates areas for showing tasks and adding them
      */
     public TaskManagerGUI() {
+        taskList = new TaskContainer();
+        taskOptionsArea = new JPanel();
+
+        taskOptionsArea.add(new JLabel("Task Options"));
         JFrame frame = new JFrame("Task Manager");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
@@ -29,13 +37,11 @@ public class TaskManagerGUI {
         frame.add(scrollPane, BorderLayout.CENTER);
 
         JPanel inputPanel = new JPanel();
-
-
-        titleField = new JTextField(20);
+        JTextField titleField = new JTextField(20);
         inputPanel.add(new JLabel("Title:"));
         inputPanel.add(titleField);
 
-        descriptionArea = new JTextArea(5, 20);
+        JTextArea descriptionArea = new JTextArea(5, 20);
         inputPanel.add(new JLabel("Description:"));
         inputPanel.add(descriptionArea);
 
@@ -48,6 +54,7 @@ public class TaskManagerGUI {
         inputPanel.add(addButton);
 
         frame.add(inputPanel, BorderLayout.SOUTH);
+        frame.add(taskOptionsArea, BorderLayout.EAST);
         frame.pack();
         frame.setVisible(true);
     }
@@ -59,11 +66,8 @@ public class TaskManagerGUI {
     private class AddTaskListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-            String title = titleField.getText();
-            String description = descriptionArea.getText();
-            addTask(title, description);
-            titleField.setText("");
-            descriptionArea.setText("");
+            Task newTask = new Task();
+            taskList.addTask(newTask);
             updateTaskList();
         }
     }
@@ -71,8 +75,9 @@ public class TaskManagerGUI {
     private class AddMemberListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-            AddMember member = new AddMember();
+            addMember member = new addMember();
             member.setFrame();
+            ArrayList<Member> memberArrayList = member.getMembers();
         }
     }
 
@@ -93,9 +98,35 @@ public class TaskManagerGUI {
     }
 
     public void addTask(String title, String description) {
-        Task newTask = new Task(title, 0);
+        Task newTask = new Task();
+        newTask.setTitle(title);
+        newTask.setDescription(description);
+        newTask.setPriority(0);
         if (Main.ProjectTasks == null){
             Main.ProjectTasks = new TaskContainer();
         }
         Main.ProjectTasks.addTask(newTask);
     }
+
+    /**
+     * updates the task list with the new task
+     */
+    public void updateTaskList() {
+        taskTextArea.setText("");
+        JCheckBox checkBox = new JCheckBox();
+        for (Task t:taskList.getTasks()) {
+            taskTextArea.append("Is task completed?" + t.status() + "\nTask: " + t.getTitle() + "\nID: " +
+                    t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
+                    t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " +
+                    t.getSubTasks() + "\n\n");
+            checkBox.setText("Complete task " + t.getTaskID());
+            checkBox.addActionListener(new CompleteTaskListener(t));
+        }
+        taskOptionsArea.add(checkBox);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new TaskManagerGUI());
+    }
+
+}

@@ -8,7 +8,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-public class AddMember {
+public class addMember {
     private ArrayList<Member> memberList;
     private JTextField addNameField;
     private JTextArea addRoleArea;
