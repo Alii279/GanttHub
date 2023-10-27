@@ -1,12 +1,12 @@
 package UI.Components;
-import commands.Command;
+import commands.*;
 import container.TaskContainer;
 import entities.Task;
 import javax.swing.*;
 import java.awt.*;
 
 public class TaskManagerGUI {
-
+    //Instance Variables
     private TaskContainer taskList;
     private JTextArea taskTextArea;
     private JPanel taskOptionsArea;
@@ -15,6 +15,7 @@ public class TaskManagerGUI {
     private JTextField priorityField;
     private JTextArea descriptionArea;
     private JTextArea memberTextArea;
+    private int option;
 
     /**
      * Constructor for the task manager
@@ -24,7 +25,6 @@ public class TaskManagerGUI {
         taskList = new TaskContainer();
         taskOptionsArea = new JPanel();
 
-        taskOptionsArea.add(new JLabel("Task Options"));
         frame = new JFrame("Task Manager");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
@@ -52,20 +52,102 @@ public class TaskManagerGUI {
         inputPanel.add(memberTextArea);
 
         JButton addButton = new JButton("Add Task");
-        addButton.addActionListener(e -> executeCommand());
+        addButton.addActionListener(e -> executeCommand(0));
         inputPanel.add(addButton);
 
         frame.add(inputPanel, BorderLayout.SOUTH);
         frame.add(taskOptionsArea, BorderLayout.EAST);
         frame.pack();
+        taskOptions();
         frame.setVisible(true);
     }
 
-    private void executeCommand() {
-        Command c = new Command(this) {};
-        c.execute(this);
+    /**
+     * Adds a menu to the right of the tasks for selecting a task and modifying it
+     */
+    private void taskOptions() {
+        //Area for selecting a task
+        taskOptionsArea.add(new JLabel("Select Task number(Press enter to confirm):"));
+        JTextField optionField = new JTextField(5);
+        optionField.addActionListener(e -> {
+            try {
+                option = Integer.parseInt(optionField.getText());
+                if (option >= taskList.size()) {
+                    option = taskList.size() - 1;
+                }
+            } catch (NumberFormatException n) {
+                option = 0;
+            }
+        });
+        taskOptionsArea.add(optionField);
+        //buttons for completing a task, editing members, and removing a task
+        JCheckBox checkBox = new JCheckBox("Complete This Task");
+        checkBox.addActionListener(e -> executeCommand(2));
+        taskOptionsArea.add(checkBox);
+
+        JButton editMemberButton = new JButton("Edit Members");
+        editMemberButton.addActionListener(e -> executeCommand(3));
+        taskOptionsArea.add(editMemberButton);
+
+        JButton removeButton = new JButton("Remove Task");
+        removeButton.addActionListener(e -> executeCommand(1));
+        taskOptionsArea.add(removeButton);
     }
 
+    /**
+     * prints a complete list of all tasks. Make sure to use this every time a task is updated
+     */
+    public void updateTaskList() {
+        taskTextArea.setText("");
+        for (Task t:taskList.getTasks()) {
+            taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
+                    + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
+                    t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks() + "\n\n");
+        }
+        frame.pack();
+    }
+
+    /**
+     * Marks a task as completed
+     * @param t task to be completed
+     */
+    public void checkTask(Task t) {
+        t.setCompleted(!t.status());
+        updateTaskList();
+    }
+
+    /**
+     * Executes a certain command specified by command number
+     * @param commandNumber index of command to execute
+     */
+    private void executeCommand(int commandNumber) {
+        Command c = new Command() {
+            @Override
+            public void execute(TaskManagerGUI taskManagerGUI, Task t) {
+                if(commandNumber == 0) {
+                    addTask a = new addTask();
+                    a.execute(taskManagerGUI, null);
+                }
+                else if (commandNumber == 1) {
+                    removeTask r = new removeTask();
+                    r.execute(taskManagerGUI, t);
+                }
+                else if (commandNumber == 2) {
+                    checkTask(t);
+                }
+                else if (commandNumber == 3) {
+                    editMember e = new editMember();
+                    e.execute(taskManagerGUI, t);
+                }
+            }
+        };
+        try {
+            c.execute(this, taskList.getTask(option));
+        } catch (IndexOutOfBoundsException e) {
+            c.execute(this, null);
+        }
+    }
+    //Getter methods for the task fields
     public JTextField getTitleField() {
         return titleField;
     }
@@ -82,28 +164,11 @@ public class TaskManagerGUI {
         return memberTextArea;
     }
 
-    public TaskContainer getTaskList() {
-        return taskList;
-    }
-
-    public JTextArea getTaskTextArea() {
-        return taskTextArea;
-    }
-
     public void addTaskToContainer(Task t){
         taskList.addTask(t);
-    }
-
-    public JPanel getTaskOptionsArea() {
-        return taskOptionsArea;
-    }
-
-    public JFrame getFrame() {
-        return frame;
     }
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new TaskManagerGUI());
     }
 }
-

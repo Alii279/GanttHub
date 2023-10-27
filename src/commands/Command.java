@@ -1,17 +1,13 @@
 package commands;
 
 import UI.Components.TaskManagerGUI;
+import entities.Task;
 
 public abstract class Command {
-    private TaskManagerGUI taskManagerGUI;
-    public Command(TaskManagerGUI taskManager) {
-        taskManagerGUI = taskManager;
+    public Command() {
     }
 
-    public void execute(TaskManagerGUI taskManagerGUI) {
-        addTask a = new addTask(taskManagerGUI);
-        a.execute();
-    }
+    public abstract void execute(TaskManagerGUI taskManagerGUI, Task t);
 
     //https://refactoring.guru/design-patterns/command/java/example
     //consider also just extending java.lang.Runnable or javax.swing.Action

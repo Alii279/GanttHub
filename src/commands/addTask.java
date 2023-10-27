@@ -2,16 +2,14 @@ package commands;
 import UI.Components.*;
 import entities.Task;
 
-import javax.swing.*;
-
 public class addTask extends Command {
-    private TaskManagerGUI taskManager; // Reference to the task manager
 
-    public addTask(TaskManagerGUI taskManager) {
-        super(taskManager);
-        this.taskManager = taskManager;
+    public addTask() {
+        super();
     }
-    public void execute() {
+
+    @Override
+    public void execute(TaskManagerGUI taskManager, Task ignoreThisTask) {
         Task t = new Task();
         t.setTitle(taskManager.getTitleField().getText());
         t.setDescription(taskManager.getDescriptionArea().getText());
@@ -22,28 +20,6 @@ public class addTask extends Command {
             t.setPriority(0);
         }
         taskManager.addTaskToContainer(t);
-        updateTaskList();
+        taskManager.updateTaskList();
     }
-
-    /**
-     * updates the task list with the new task
-     */
-    public void updateTaskList() {
-        taskManager.getTaskTextArea().setText("");
-        JCheckBox checkBox = new JCheckBox();
-        for (Task t:taskManager.getTaskList().getTasks()) {
-            taskManager.getTaskTextArea().append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
-                    + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
-                    t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks() + "\n\n");
-            checkBox.setText("Complete task " + t.getTaskID());
-            checkBox.addActionListener(e -> completeTask(t));
-        }
-        taskManager.getTaskOptionsArea().add(checkBox);
-        taskManager.getFrame().pack();
-    }
-
-    private void completeTask(Task t) {
-        t.setCompleted(true);
-    }
-
 }
