@@ -1,115 +1,174 @@
 package UI.Components;
+import commands.*;
 import container.TaskContainer;
 import entities.Task;
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import startup.Main;
 
 public class TaskManagerGUI {
-
+    //Instance Variables
+    private TaskContainer taskList;
     private JTextArea taskTextArea;
-    private JTextField titleField;
-    private JTextArea descriptionArea;
-
-    private JPanel inputPanel;
+    private JPanel taskOptionsArea;
     private JFrame frame;
+    private JTextField titleField;
+    private JTextField priorityField;
+    private JTextArea descriptionArea;
+    private JTextArea memberTextArea;
+    private int option;
 
+    /**
+     * Constructor for the task manager
+     * Creates areas for showing tasks and adding them
+     */
     public TaskManagerGUI() {
+        taskList = new TaskContainer();
+        taskOptionsArea = new JPanel();
+
         frame = new JFrame("Task Manager");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
 
         taskTextArea = new JTextArea(15, 40);
         taskTextArea.setEditable(false);
-
-        // let user scroll up and down, left and right.
         JScrollPane scrollPane = new JScrollPane(taskTextArea);
         frame.add(scrollPane, BorderLayout.CENTER);
 
-        // Button for the user to Add the title and description that they wrote.
-        inputPanel = new JPanel();
+        JPanel inputPanel = new JPanel();
         titleField = new JTextField(20);
-        descriptionArea = new JTextArea(5, 20);
-        JButton addButton = new JButton("Add Task");
-        addButton.addActionListener(new AddTaskListener());
-
-        // Button to remove title and description that the user wrote
-        JButton removeButton = new JButton("X");
-        removeButton.removeActionListener(new RemoveTaskListener());
-
-        // user to add Title:
         inputPanel.add(new JLabel("Title:"));
         inputPanel.add(titleField);
-        // user to add Description:
+
+        priorityField = new JTextField(5);
+        inputPanel.add(new JLabel("Priority (Integer):"));
+        inputPanel.add(priorityField);
+
+        descriptionArea = new JTextArea(5, 20);
         inputPanel.add(new JLabel("Description:"));
         inputPanel.add(descriptionArea);
-        // "Add Task" Button
-        inputPanel.add(addButton);
-        frame.add(inputPanel, BorderLayout.SOUTH);
 
+        memberTextArea = new JTextArea(5, 20);
+        inputPanel.add(new JLabel("Members:"));
+        inputPanel.add(memberTextArea);
+
+        JButton addButton = new JButton("Add Task");
+        addButton.addActionListener(e -> executeCommand(0));
+        inputPanel.add(addButton);
+
+        frame.add(inputPanel, BorderLayout.SOUTH);
+        frame.add(taskOptionsArea, BorderLayout.EAST);
         frame.pack();
+        taskOptions();
         frame.setVisible(true);
     }
 
+    /**
+     * Adds a menu to the right of the tasks for selecting a task and modifying it
+     */
+    private void taskOptions() {
+        //Area for selecting a task
+        taskOptionsArea.add(new JLabel("Select Task number(Press enter to confirm):"));
+        JTextField optionField = new JTextField(5);
+        optionField.addActionListener(e -> {
+            try {
+                option = Integer.parseInt(optionField.getText());
+                if (option >= taskList.size()) {
+                    option = taskList.size() - 1;
+                }
+            } catch (NumberFormatException n) {
+                option = 0;
+            }
+        });
+        taskOptionsArea.add(optionField);
+        //buttons for completing a task, editing members, and removing a task
+        JCheckBox checkBox = new JCheckBox("Complete This Task");
+        checkBox.addActionListener(e -> executeCommand(2));
+        taskOptionsArea.add(checkBox);
 
-    private class AddTaskListener implements ActionListener {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            String title = titleField.getText();
-            String description = descriptionArea.getText();
-            addTask(title, description);
-            titleField.setText("");
-            descriptionArea.setText("");
-            updateTaskList();
-        }
-    }
+        JButton editMemberButton = new JButton("Edit Members");
+        editMemberButton.addActionListener(e -> executeCommand(3));
+        taskOptionsArea.add(editMemberButton);
 
-    private class RemoveTaskListener implements ActionListener {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            String title = titleField.getText();
-            String description = descriptionArea.getText();
-            addTask(title, description);
-            titleField.setText("");
-            descriptionArea.setText("");
-            updateTaskList();
-        }
-    }
-
-
-    public void addTask(String title, String description) {
-        Task newTask = new Task(title, description, 0);
-        if (Main.ProjectTasks == null){
-            Main.ProjectTasks = new TaskContainer();
-        }
-
-        Main.ProjectTasks.addTask(newTask);
+        JButton removeButton = new JButton("Remove Task");
+        removeButton.addActionListener(e -> executeCommand(1));
+        taskOptionsArea.add(removeButton);
     }
 
     /**
-     * function removes a task and updates the taskList in RemoveTaskListener()
-     * @param task the task that the user wants to remove
+     * prints a complete list of all tasks. Make sure to use this every time a task is updated
      */
-    public void removeTask(Task task){
-        if (Main.ProjectTasks != null){
-            Main.ProjectTasks.removeTask(task);
-        }
-    }
-
     public void updateTaskList() {
         taskTextArea.setText("");
-
-        for (int i = 0; i < Main.ProjectTasks.size(); i++) {
-            Task task = Main.ProjectTasks.getTask(i);
-            taskTextArea.append("Task " + (i + 1) + ": " + task.getTitle() +
-                    "\nDescription: " + task.getDescription() + "\n\n");
+        for (Task t:taskList.getTasks()) {
+            taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
+                    + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
+                    t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks() + "\n\n");
         }
+        frame.pack();
+    }
+
+    /**
+     * Marks a task as completed
+     * @param t task to be completed
+     */
+    public void checkTask(Task t) {
+        t.setCompleted(!t.status());
+        updateTaskList();
+    }
+
+    /**
+     * Executes a certain command specified by command number
+     * @param commandNumber index of command to execute
+     */
+    private void executeCommand(int commandNumber) {
+        Command c = new Command() {
+            @Override
+            public void execute(TaskManagerGUI taskManagerGUI, Task t) {
+                if(commandNumber == 0) {
+                    addTask a = new addTask();
+                    a.execute(taskManagerGUI, null);
+                }
+                else if (commandNumber == 1) {
+                    removeTask r = new removeTask();
+                    r.execute(taskManagerGUI, t);
+                }
+                else if (commandNumber == 2) {
+                    checkTask(t);
+                }
+                else if (commandNumber == 3) {
+                    editMember e = new editMember();
+                    e.execute(taskManagerGUI, t);
+                }
+            }
+        };
+        try {
+            c.execute(this, taskList.getTask(option));
+        } catch (IndexOutOfBoundsException e) {
+            c.execute(this, null);
+        }
+    }
+    //Getter methods for the task fields
+    public JTextField getTitleField() {
+        return titleField;
+    }
+
+    public JTextField getPriorityField() {
+        return priorityField;
+    }
+
+    public JTextArea getDescriptionArea() {
+        return descriptionArea;
+    }
+
+    public JTextArea getMemberTextArea() {
+        return memberTextArea;
+    }
+
+    public void addTaskToContainer(Task t){
+        taskList.addTask(t);
     }
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new TaskManagerGUI());
     }
-
 }

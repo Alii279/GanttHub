@@ -2,24 +2,21 @@ package container;
 
 import entities.Task;
 
-import java.util.Dictionary;
-import java.util.Hashtable;
+import java.util.ArrayList;
 
 public class TaskContainer {
 
     int size;
 
-    private Dictionary<Integer, Task> tasks;
+    private ArrayList<Task> tasks;
 
     public TaskContainer() {
         size = 0;
-        tasks = new Hashtable<>();
+        tasks = new ArrayList<>();
     }
 
     public Task addTask(Task t){
-        if ( tasks.get(t.getTaskID()) != null )
-            return t;
-        tasks.put(t.getTaskID(), t);
+        tasks.add(t);
         size++;
         return t;
     }
@@ -46,5 +43,12 @@ public class TaskContainer {
         return removeTask(t.getTaskID());
     }
 
+    public Task getTask(int i) {
+        return tasks.get(i);
+    }
+
+    public ArrayList<Task> getTasks() {
+        return tasks;
+    }
     //TODO add tests if time
 }
