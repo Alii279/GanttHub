@@ -1,27 +1,25 @@
 package commands;
 import UI.Components.*;
-import container.TaskContainer;
-import startup.Main;
+import entities.Task;
 
-import javax.swing.AbstractAction;
-import java.awt.event.ActionEvent;
+public class addTask extends Command {
 
-public class addTask extends AbstractAction {
-    private TaskManagerGUI taskManager; // Reference to the task manager
-
-    public addTask(String name, TaskManagerGUI taskManager) {
-        super(name);
-        this.taskManager = taskManager;
+    public addTask() {
+        super();
     }
 
     @Override
-    public void actionPerformed(ActionEvent e) {
-        // Create a new task and add it to the task manager
-        String task = "New Task";
-        String description = "Task description";
-        taskManager.addTask(task, description);
-
-        // Update the task list in the GUI
+    public void execute(TaskManagerGUI taskManager, Task ignoreThisTask) {
+        Task t = new Task();
+        t.setTitle(taskManager.getTitleField().getText());
+        t.setDescription(taskManager.getDescriptionArea().getText());
+        t.setAssignees(taskManager.getMemberTextArea().getText());
+        try {
+            t.setPriority(Integer.parseInt(taskManager.getPriorityField().getText()));
+        } catch (NumberFormatException e) {
+            t.setPriority(0);
+        }
+        taskManager.addTaskToContainer(t);
         taskManager.updateTaskList();
     }
 }
