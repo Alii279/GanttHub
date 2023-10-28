@@ -4,11 +4,10 @@ import container.TaskContainer;
 import entities.Task;
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
 
 public class TaskManagerGUI {
     //Instance Variables
-    private ArrayList<Task> taskList;
+    private TaskContainer taskList;
     private JTextArea taskTextArea;
     private JPanel taskOptionsArea;
     private JFrame frame;
@@ -17,13 +16,14 @@ public class TaskManagerGUI {
     private JTextArea descriptionArea;
     private JTextArea memberTextArea;
     private int option;
-
+    // hold the amount of finished tasks in the taskList
+    private int trueTasks;
     /**
      * Constructor for the task manager
      * Creates areas for showing tasks and adding them
      */
     public TaskManagerGUI() {
-        taskList = TaskContainer.getInstance().getTasks();
+        taskList = new TaskContainer();
         taskOptionsArea = new JPanel();
 
         frame = new JFrame("Task Manager");
@@ -100,11 +100,13 @@ public class TaskManagerGUI {
      */
     public void updateTaskList() {
         taskTextArea.setText("");
-        for (Task t:taskList) {
+        for (Task t:taskList.getTasks()) {
             taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
                     + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
-                    t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks() + "\n\n");
+                    t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks() + "\n\n" +
+                    "\nprogress:" + getProgress());
         }
+
         frame.pack();
     }
 
@@ -113,8 +115,21 @@ public class TaskManagerGUI {
      * @param t task to be completed
      */
     public void checkTask(Task t) {
+        if (t.status()){
+            trueTasks--;
+        }
+        else{
+            trueTasks++;
+        }
         t.setCompleted(!t.status());
         updateTaskList();
+    }
+
+    /**
+     * returns the percentage of tasks done.
+     */
+    public String getProgress(){
+        return ((double) (trueTasks)/(double)taskList.size())*100 + "%";
     }
 
     /**
@@ -143,12 +158,11 @@ public class TaskManagerGUI {
             }
         };
         try {
-            c.execute(this, taskList.get(option));
+            c.execute(this, taskList.getTask(option));
         } catch (IndexOutOfBoundsException e) {
             c.execute(this, null);
         }
     }
-
     //Getter methods for the task fields
     public JTextField getTitleField() {
         return titleField;
@@ -167,8 +181,7 @@ public class TaskManagerGUI {
     }
 
     public void addTaskToContainer(Task t){
-        TaskContainer.getInstance().addTask(t);
-        taskList.add(t);
+        taskList.addTask(t);
     }
 
     public static void main(String[] args) {
