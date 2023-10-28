@@ -1,27 +1,41 @@
 package container;
 
+import entities.Resource;
 import entities.Task;
 
-import java.util.ArrayList;
+import java.util.*;
 
+/**
+ * A collection of all container. Implement singleton pattern
+ */
 public class TaskContainer {
 
-    int size;
 
-    private ArrayList<Task> tasks;
+    private static TaskContainer instance;
 
-    public TaskContainer() {
-        size = 0;
-        tasks = new ArrayList<>();
+    public static TaskContainer getInstance()
+    {
+        if ( null == instance )
+        {
+            instance = new TaskContainer();
+        }
+
+        return instance;
+    }
+
+    Map<Integer, Task> tasks;
+
+
+    private TaskContainer() {
+        tasks = new Hashtable<>();
     }
 
     public Task addTask(Task t){
-        tasks.add(t);
-        size++;
+        tasks.put(t.getTaskID(), t);
         return t;
     }
 
-    public int size() {return size;}
+    public int size() { return tasks.size(); }
 
     public Task removeTask(int subID)
     {
@@ -29,7 +43,6 @@ public class TaskContainer {
         if ( t != null)
         {
             tasks.remove(subID);
-            size--;
         }
         return t;
     }
@@ -43,8 +56,27 @@ public class TaskContainer {
         return removeTask(t.getTaskID());
     }
 
+    /**
+     * @return an ArrayList containing all tasks
+     */
     public ArrayList<Task> getTasks() {
-        return tasks;
+        //return list representation
+        ArrayList<Task> taskList = new ArrayList<>();
+
+        for ( Map.Entry<Integer, Task> entry : tasks.entrySet() )
+        {
+            taskList.add(entry.getValue());
+        }
+
+        return taskList;
     }
-    //TODO add tests if time
+
+    /**
+     *
+     * @return set of tasks ids saved to this project
+     */
+    public Set<Integer> getTaskIds()
+    {
+        return tasks.keySet();
+    }
 }

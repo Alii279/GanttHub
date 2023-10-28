@@ -4,10 +4,11 @@ import container.TaskContainer;
 import entities.Task;
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
 public class TaskManagerGUI {
     //Instance Variables
-    private TaskContainer taskList;
+    private ArrayList<Task> taskList;
     private JTextArea taskTextArea;
     private JPanel taskOptionsArea;
     private JFrame frame;
@@ -22,7 +23,7 @@ public class TaskManagerGUI {
      * Creates areas for showing tasks and adding them
      */
     public TaskManagerGUI() {
-        taskList = new TaskContainer();
+        taskList = TaskContainer.getInstance().getTasks();
         taskOptionsArea = new JPanel();
 
         frame = new JFrame("Task Manager");
@@ -99,7 +100,7 @@ public class TaskManagerGUI {
      */
     public void updateTaskList() {
         taskTextArea.setText("");
-        for (Task t:taskList.getTasks()) {
+        for (Task t:taskList) {
             taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
                     + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
                     t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks() + "\n\n");
@@ -142,11 +143,12 @@ public class TaskManagerGUI {
             }
         };
         try {
-            c.execute(this, taskList.getTask(option));
+            c.execute(this, taskList.get(option));
         } catch (IndexOutOfBoundsException e) {
             c.execute(this, null);
         }
     }
+
     //Getter methods for the task fields
     public JTextField getTitleField() {
         return titleField;
@@ -165,7 +167,8 @@ public class TaskManagerGUI {
     }
 
     public void addTaskToContainer(Task t){
-        taskList.addTask(t);
+        TaskContainer.getInstance().addTask(t);
+        taskList.add(t);
     }
 
     public static void main(String[] args) {
