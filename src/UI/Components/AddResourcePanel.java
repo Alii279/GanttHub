@@ -89,14 +89,14 @@ public class AddResourcePanel extends JPanel {
     }
 
     /**
-     * Create the GUI and show it.  For thread safety,
+     * Create the GUI and show it in a standalone JFrame.  For thread safety,
      * this method should be invoked from the
      * event-dispatching thread.
      */
-    public static void createAndShowGUI() {
+    public static JFrame createAndShowGUI() {
         //Create and set up the window.
         JFrame frame = new JFrame("BoxLayoutDemo");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
 
         //Set up the content pane.
         frame.add(new AddResourcePanel());
@@ -105,6 +105,8 @@ public class AddResourcePanel extends JPanel {
         //Display the window.
         frame.pack();
         frame.setVisible(true);
+
+        return frame;
     }
 
     public static void main(String[] args) {

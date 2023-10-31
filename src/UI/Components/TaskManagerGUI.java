@@ -1,6 +1,8 @@
 package UI.Components;
 import commands.*;
+import container.ResourceContainer;
 import container.TaskContainer;
+import entities.Resource;
 import entities.Task;
 import javax.swing.*;
 import java.awt.*;
@@ -104,10 +106,22 @@ public class TaskManagerGUI {
         {
             javax.swing.SwingUtilities.invokeLater(new Runnable() {
                 public void run() {
-                    AddResourcePanel.createAndShowGUI();
+                    AddResourcePanel.createAndShowGUI().addWindowListener(
+                            new java.awt.event.WindowAdapter()
+                            {
+                                @Override
+                                public void windowClosing(java.awt.event.WindowEvent windowEvent)
+                                {
+                                    updateTextDisplay(); //update display on frame close
+                                }
+                            }
+                    );
                 }
+
+
             });
         });
+        
         taskOptionsArea.add(openResourceFrameBtn);
     }
 
@@ -122,16 +136,27 @@ public class TaskManagerGUI {
         }
     }
 
-    private void updateResourcesTextDisplay()
-    {
-        //TODO
-        //taskTextArea append
-    }
-
     private void updateProjectInfoTaskDisplay()
     {
-        //TODO
-        //taskTextArea append
+        taskTextArea.append("Project Title: TODO\n"); //TODO make project object and list project specifics
+    }
+
+    private void updateResourcesTextDisplay()
+    {
+        taskTextArea.append("Project Resources\n");
+        ArrayList<Resource> resources = ResourceContainer.getInstance().getAllProjectResource();
+
+        for ( Resource r : resources )
+        {
+            taskTextArea.append( "Resource Title: " + r.getTitle() + "\n"
+                                +"ID: "             + r.getId() + "\n"
+                                +"Cost: "           + r.getCost() + "\n"
+                                +"Run Cost: "       + r.getHourlyRuntimeCost() + "\n"
+                                                    + r.getDescription() + "\n"
+            );
+        }
+
+        taskTextArea.append("\n");
 
     }
 
