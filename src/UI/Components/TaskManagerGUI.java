@@ -61,13 +61,11 @@ public class TaskManagerGUI {
         inputPanel.add(addButton);
 
         // progress of the user:
-        progress = new JProgressBar();
-        progress.setValue(0);
-        // max is 100%
-        progress.setMaximum(100);
+        progress = new JProgressBar(0, 100);
 
         progress.setBounds(0, 0, 420, 50);
-        frame.add(progress);
+        progress.setStringPainted(true);
+        inputPanel.add(progress);
 
         frame.add(inputPanel, BorderLayout.SOUTH);
         frame.add(taskOptionsArea, BorderLayout.EAST);
@@ -113,12 +111,15 @@ public class TaskManagerGUI {
      */
     public void updateTaskList() {
         taskTextArea.setText("");
+        int progress1 = (int) getProgress();
         for (Task t:taskList.getTasks()) {
             taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
                     + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
                     t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks() + "\n\n" +
-                    "\nprogress:" + getProgress());
+                    "\nprogress:" + progress1);
         }
+
+        progress.setValue(progress1);
 
         frame.pack();
     }
@@ -138,8 +139,8 @@ public class TaskManagerGUI {
         updateTaskList();
     }
 
-    public String getProgress(){
-        return ((double) (trueTasks)/(double)taskList.size())*100 + "%";
+    public double getProgress(){
+        return ((double) (trueTasks)/(double)taskList.size())*100;
     }
 
     /**
