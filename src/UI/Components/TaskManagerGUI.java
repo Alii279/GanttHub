@@ -15,6 +15,7 @@ public class TaskManagerGUI {
     private JTextField priorityField;
     private JTextArea descriptionArea;
     private JTextArea memberTextArea;
+    private JProgressBar progress;
     private int option;
     // hold the amount of finished tasks in the taskList
     private int trueTasks;
@@ -29,9 +30,12 @@ public class TaskManagerGUI {
         frame = new JFrame("Task Manager");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
+        frame.setSize(420, 420);
+
 
         taskTextArea = new JTextArea(15, 40);
         taskTextArea.setEditable(false);
+        // scroll through tasks:
         JScrollPane scrollPane = new JScrollPane(taskTextArea);
         frame.add(scrollPane, BorderLayout.CENTER);
 
@@ -55,6 +59,15 @@ public class TaskManagerGUI {
         JButton addButton = new JButton("Add Task");
         addButton.addActionListener(e -> executeCommand(0));
         inputPanel.add(addButton);
+
+        // progress of the user:
+        progress = new JProgressBar();
+        progress.setValue(0);
+        // max is 100%
+        progress.setMaximum(100);
+
+        progress.setBounds(0, 0, 420, 50);
+        frame.add(progress);
 
         frame.add(inputPanel, BorderLayout.SOUTH);
         frame.add(taskOptionsArea, BorderLayout.EAST);
@@ -125,9 +138,6 @@ public class TaskManagerGUI {
         updateTaskList();
     }
 
-    /**
-     * returns the percentage of tasks done.
-     */
     public String getProgress(){
         return ((double) (trueTasks)/(double)taskList.size())*100 + "%";
     }
