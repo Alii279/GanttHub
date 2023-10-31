@@ -15,7 +15,7 @@ public class editMember {
         JTextField addMembers = new JTextField(20);
         addMembers.addActionListener(e -> {
             t.setAssignees(addMembers.getText());
-            taskManagerGUI.updateTaskList();
+            taskManagerGUI.updateTextDisplay();
         });
         memberOptions.add(addMembers);
 

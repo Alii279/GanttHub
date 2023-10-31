@@ -4,6 +4,8 @@ import container.TaskContainer;
 import entities.Task;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 public class TaskManagerGUI {
@@ -16,6 +18,8 @@ public class TaskManagerGUI {
     private JTextField priorityField;
     private JTextArea descriptionArea;
     private JTextArea memberTextArea;
+
+    private JButton openResourceFrameBtn;
     private int option;
 
     /**
@@ -93,18 +97,50 @@ public class TaskManagerGUI {
         JButton removeButton = new JButton("Remove Task");
         removeButton.addActionListener(e -> executeCommand(1));
         taskOptionsArea.add(removeButton);
+
+        //maybe put this somewhere else
+        openResourceFrameBtn = new JButton("Add Resource to Project");
+        openResourceFrameBtn.addActionListener( e ->
+        {
+            javax.swing.SwingUtilities.invokeLater(new Runnable() {
+                public void run() {
+                    AddResourcePanel.createAndShowGUI();
+                }
+            });
+        });
+        taskOptionsArea.add(openResourceFrameBtn);
     }
 
     /**
      * prints a complete list of all tasks. Make sure to use this every time a task is updated
      */
-    public void updateTaskList() {
-        taskTextArea.setText("");
+    private void updateTaskList() {
         for (Task t:taskList) {
             taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
                     + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
                     t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks() + "\n\n");
         }
+    }
+
+    private void updateResourcesTextDisplay()
+    {
+        //TODO
+        //taskTextArea append
+    }
+
+    private void updateProjectInfoTaskDisplay()
+    {
+        //TODO
+        //taskTextArea append
+
+    }
+
+    public void updateTextDisplay()
+    {
+        taskTextArea.setText("");
+        updateProjectInfoTaskDisplay();
+        updateResourcesTextDisplay();
+        updateTaskList();
         frame.pack();
     }
 
@@ -114,7 +150,7 @@ public class TaskManagerGUI {
      */
     public void checkTask(Task t) {
         t.setCompleted(!t.status());
-        updateTaskList();
+        updateTextDisplay();
     }
 
     /**
