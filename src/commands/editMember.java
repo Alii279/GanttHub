@@ -18,11 +18,23 @@ public class editMember {
             taskManagerGUI.updateTaskList();
         });
         memberOptions.add(addMembers);
-
+        //Area for removing a member
+        JLabel removeLabel = new JLabel("Enter position of member to remove (0 for first member):");
+        memberOptions.add(removeLabel);
+        JTextField removeMembers = new JTextField(20);
+        removeMembers.addActionListener(e -> {
+            try {
+                t.removeMember(Integer.parseInt(removeMembers.getText()));
+                taskManagerGUI.updateTaskList();
+            } catch (Exception n) {
+            }
+        });
+        memberOptions.add(removeMembers);
         frame.add(memberOptions, BorderLayout.SOUTH);
         frame.pack();
         frame.setVisible(true);
 
     }
 }
+
 

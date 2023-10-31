@@ -129,7 +129,9 @@ public class Task {
         return removeSubTask(t.taskID);
     }
 
-
+    public void removeMember(int memberToRemove) {
+        getAssignees().remove(memberToRemove);
+    }
 
     //endregion
 
