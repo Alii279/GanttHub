@@ -2,6 +2,8 @@ package commands;
 import UI.Components.*;
 import entities.Task;
 
+import java.util.Date;
+
 public class addTask extends Command {
 
     public addTask() {
@@ -14,6 +16,8 @@ public class addTask extends Command {
         t.setTitle(taskManager.getTitleField().getText());
         t.setDescription(taskManager.getDescriptionArea().getText());
         t.setAssignees(taskManager.getMemberTextArea().getText());
+        t.setStartDate(taskManager.getStartDateField().getText());
+        t.setEndDate(taskManager.getEndDateField().getText());
         try {
             t.setPriority(Integer.parseInt(taskManager.getPriorityField().getText()));
         } catch (NumberFormatException e) {

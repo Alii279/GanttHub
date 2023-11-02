@@ -16,6 +16,8 @@ public class TaskManagerGUI {
     private JTextField priorityField;
     private JTextArea descriptionArea;
     private JTextArea memberTextArea;
+    private JTextField startDateField;
+    private JTextField endDateField;
     private int option;
 
     /**
@@ -27,30 +29,37 @@ public class TaskManagerGUI {
         taskOptionsArea = new JPanel();
 
         frame = new JFrame("Task Manager");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
 
-        taskTextArea = new JTextArea(15, 40);
+        taskTextArea = new JTextArea(30, 40);
         taskTextArea.setEditable(false);
         JScrollPane scrollPane = new JScrollPane(taskTextArea);
         frame.add(scrollPane, BorderLayout.CENTER);
 
         JPanel inputPanel = new JPanel();
-        titleField = new JTextField(20);
+        titleField = new JTextField(18);
         inputPanel.add(new JLabel("Title:"));
         inputPanel.add(titleField);
 
         priorityField = new JTextField(5);
-        inputPanel.add(new JLabel("Priority (Integer):"));
+        inputPanel.add(new JLabel("Priority:"));
         inputPanel.add(priorityField);
 
-        descriptionArea = new JTextArea(5, 20);
+        descriptionArea = new JTextArea(5, 18);
         inputPanel.add(new JLabel("Description:"));
         inputPanel.add(descriptionArea);
 
-        memberTextArea = new JTextArea(5, 20);
-        inputPanel.add(new JLabel("Members:"));
+        memberTextArea = new JTextArea(5, 18);
+        inputPanel.add(new JLabel("Team Leader:"));
         inputPanel.add(memberTextArea);
+
+        startDateField = new JTextField(9);
+        inputPanel.add(new JLabel("Start Date:"));
+        inputPanel.add(startDateField);
+
+        endDateField = new JTextField(9);
+        inputPanel.add(new JLabel("End Date:"));
+        inputPanel.add(endDateField);
 
         JButton addButton = new JButton("Add Task");
         addButton.addActionListener(e -> executeCommand(0));
@@ -68,7 +77,7 @@ public class TaskManagerGUI {
      */
     private void taskOptions() {
         //Area for selecting a task
-        taskOptionsArea.add(new JLabel("Select Task number(Press enter to confirm):"));
+        taskOptionsArea.add(new JLabel("Select Task ID number(Press enter to confirm):"));
         JTextField optionField = new JTextField(5);
         optionField.addActionListener(e -> {
             try {
@@ -103,7 +112,8 @@ public class TaskManagerGUI {
         for (Task t:taskList) {
             taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
                     + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
-                    t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks() + "\n\n");
+                    t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks()
+                    + "\nStart Date: " + t.getStartDate() + "\nEnd Date: " + t.getEndDate() + "\n\n");
         }
         frame.pack();
     }
@@ -164,6 +174,12 @@ public class TaskManagerGUI {
 
     public JTextArea getMemberTextArea() {
         return memberTextArea;
+    }
+
+    public JTextField getStartDateField() { return startDateField; }
+
+    public JTextField getEndDateField() {
+        return endDateField;
     }
 
     public void addTaskToContainer(Task t){

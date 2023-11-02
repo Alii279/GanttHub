@@ -21,6 +21,10 @@ public class Task {
 
     private String title;
 
+    private String startDate;
+
+    private String endDate;
+
     //endregion
 
     //region Constructor
@@ -74,6 +78,10 @@ public class Task {
         return title;
     }
 
+    public String getStartDate() { return startDate; }
+
+    public String getEndDate() { return endDate; }
+
     //endregion
 
 
@@ -107,6 +115,14 @@ public class Task {
 
     public void setCompleted(boolean completed) {
         this.completed = completed;
+    }
+
+    public void setStartDate(String d) {
+        startDate = d;
+    }
+
+    public void setEndDate(String d) {
+        endDate = d;
     }
 
     //endregion
