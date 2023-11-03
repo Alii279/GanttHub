@@ -10,7 +10,7 @@ public class Task {
     private static int taskCount = 0; //this is going to be tricky when loading a file ugh
     private int taskID;
     private String description;
-    private Dictionary<Integer, Task> subTasks;
+    private Hashtable<Integer, Task> subTasks;
     private int priority;
     private List<Object> assignees;
     private List<Object> resources;
@@ -52,8 +52,13 @@ public class Task {
         return description;
     }
 
-    public Dictionary<Integer, Task> getSubTasks() {
-        return subTasks;
+    public List<String> getSubTasks() {
+        Collection<Task> subValues= subTasks.values();
+        List<String> subTs = new ArrayList<>();
+        for (Task subT : subValues){
+            subTs.add(subT.getTitle());
+        }
+        return subTs;
     }
 
     public int getPriority() {
@@ -73,6 +78,8 @@ public class Task {
     public String getTitle() {
         return title;
     }
+
+    public int getSubTasksSize(){return subTasks.size();}
 
     //endregion
 
@@ -99,6 +106,12 @@ public class Task {
 
     public void setAssignees(String member) {
         assignees.add(member);
+    }
+
+    public void setSubTasks(int index, String subtask) {
+        Task subT = new Task();
+        subT.setTitle(subtask);
+        this.subTasks.put(index, subT);
     }
 
     public void setTitle(String title) {
