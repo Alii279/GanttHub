@@ -14,6 +14,7 @@ public class addTask extends Command {
         t.setTitle(taskManager.getTitleField().getText());
         t.setDescription(taskManager.getDescriptionArea().getText());
         t.setAssignees(taskManager.getMemberTextArea().getText());
+        t.setSubTasks(t.getSubTasksSize(), taskManager.getSubTaskTextArea().getText());
         try {
             t.setPriority(Integer.parseInt(taskManager.getPriorityField().getText()));
         } catch (NumberFormatException e) {

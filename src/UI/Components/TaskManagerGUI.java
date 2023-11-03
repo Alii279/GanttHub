@@ -4,6 +4,7 @@ import container.TaskContainer;
 import entities.Task;
 import javax.swing.*;
 import java.awt.*;
+import java.nio.ByteOrder;
 
 public class TaskManagerGUI {
     //Instance Variables
@@ -15,8 +16,10 @@ public class TaskManagerGUI {
     private JTextField priorityField;
     private JTextArea descriptionArea;
     private JTextArea memberTextArea;
+    private JTextArea subTaskTextArea;
     private JProgressBar progress;
     private int option;
+
     // hold the amount of finished tasks in the taskList
     private int trueTasks;
     /**
@@ -35,10 +38,12 @@ public class TaskManagerGUI {
 
         taskTextArea = new JTextArea(15, 40);
         taskTextArea.setEditable(false);
+
         // scroll through tasks:
         JScrollPane scrollPane = new JScrollPane(taskTextArea);
         frame.add(scrollPane, BorderLayout.CENTER);
 
+        // ask for title of the task
         JPanel inputPanel = new JPanel();
         titleField = new JTextField(20);
         inputPanel.add(new JLabel("Title:"));
@@ -48,13 +53,20 @@ public class TaskManagerGUI {
         inputPanel.add(new JLabel("Priority (Integer):"));
         inputPanel.add(priorityField);
 
+        // add description of a task (optional)
         descriptionArea = new JTextArea(5, 20);
         inputPanel.add(new JLabel("Description:"));
         inputPanel.add(descriptionArea);
 
+        // assign members to the task
         memberTextArea = new JTextArea(5, 20);
         inputPanel.add(new JLabel("Members:"));
         inputPanel.add(memberTextArea);
+
+        // add subtasks to the task
+        subTaskTextArea = new JTextArea(5, 20);
+        inputPanel.add(new JLabel("SubTasks:"));
+        inputPanel.add(subTaskTextArea);
 
         JButton addButton = new JButton("Add Task");
         addButton.addActionListener(e -> executeCommand(0));
@@ -117,6 +129,7 @@ public class TaskManagerGUI {
     public void updateTaskList() {
         taskTextArea.setText("");
         int progress1 = (int) getProgress();
+
         for (Task t:taskList.getTasks()) {
             taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
                     + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
@@ -151,7 +164,7 @@ public class TaskManagerGUI {
      * Executes a certain command specified by command number
      * @param commandNumber index of command to execute
      */
-        private void executeCommand(int commandNumber) {
+    private void executeCommand(int commandNumber) {
         Command c = new Command() {
             @Override
             public void execute(TaskManagerGUI taskManagerGUI, Task t) {
@@ -202,6 +215,8 @@ public class TaskManagerGUI {
     public JTextArea getMemberTextArea() {
         return memberTextArea;
     }
+
+    public JTextArea getSubTaskTextArea(){return subTaskTextArea;}
 
     public void addTaskToContainer(Task t){
         taskList.addTask(t);
