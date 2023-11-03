@@ -104,6 +104,11 @@ public class TaskManagerGUI {
         JButton removeButton = new JButton("Remove Task");
         removeButton.addActionListener(e -> executeCommand(1));
         taskOptionsArea.add(removeButton);
+
+        // add the subtask to the task in the taskList
+        JButton subTaskButton = new JButton("Add Subtask");
+        subTaskButton.addActionListener(e -> executeCommand(4));
+        taskOptionsArea.add(subTaskButton);
     }
 
     /**
@@ -115,8 +120,7 @@ public class TaskManagerGUI {
         for (Task t:taskList.getTasks()) {
             taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
                     + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
-                    t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks() + "\n\n" +
-                    "\nprogress:" + progress1);
+                    t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks() + "\n\n");
         }
 
         progress.setValue(progress1);
@@ -147,14 +151,16 @@ public class TaskManagerGUI {
      * Executes a certain command specified by command number
      * @param commandNumber index of command to execute
      */
-    private void executeCommand(int commandNumber) {
+        private void executeCommand(int commandNumber) {
         Command c = new Command() {
             @Override
             public void execute(TaskManagerGUI taskManagerGUI, Task t) {
+                // add a task
                 if(commandNumber == 0) {
                     addTask a = new addTask();
                     a.execute(taskManagerGUI, null);
                 }
+                // remove a task
                 else if (commandNumber == 1) {
                     removeTask r = new removeTask();
                     r.execute(taskManagerGUI, t);
@@ -162,9 +168,15 @@ public class TaskManagerGUI {
                 else if (commandNumber == 2) {
                     checkTask(t);
                 }
+                // edit member
                 else if (commandNumber == 3) {
                     editMember e = new editMember();
                     e.execute(taskManagerGUI, t);
+                }
+                // add a subtask
+                else if (commandNumber == 4){
+                    addSubtask addS = new addSubtask();
+                    addS.execute(taskManagerGUI, t);
                 }
             }
         };
