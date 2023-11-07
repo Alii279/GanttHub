@@ -176,7 +176,7 @@ public class TaskManagerGUI {
                 // remove a task
                 else if (commandNumber == 1) {
                     removeTask r = new removeTask();
-                    r.execute(taskManagerGUI, t);
+                    r.execute(taskManagerGUI, option);
                 }
                 else if (commandNumber == 2) {
                     checkTask(t);
@@ -220,6 +220,14 @@ public class TaskManagerGUI {
 
     public void addTaskToContainer(Task t){
         taskList.addTask(t);
+    }
+
+    public int tasksSize(){
+        return taskList.size();
+    }
+
+    public void removeTaskFromContainer(int subID){
+        taskList.removeTask(subID);
     }
 
     public static void main(String[] args) {
