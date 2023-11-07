@@ -1,11 +1,14 @@
-package Reports;
+package UI.Charts;
 
 import java.time.LocalDate;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
 import java.util.Date;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
+
+import Reports.GanttChartDatasetFactory;
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
@@ -21,7 +24,7 @@ public class GanttChartDemo  extends JFrame {
     public GanttChartDemo(String title) {
         super(title);
         // Create dataset
-        IntervalCategoryDataset dataset = getCategoryDataset();
+        IntervalCategoryDataset dataset = createSampleProject();
 
         // Create chart
         JFreeChart chart = ChartFactory.createGanttChart(
@@ -34,9 +37,44 @@ public class GanttChartDemo  extends JFrame {
         setContentPane(panel);
     }
 
+    private IntervalCategoryDataset createSampleProject()
+    {
+        //Create tasks
+        ArrayList<Interface.Task> schedule = new ArrayList<>();
+        entities.Task task = new entities.Task();
+        task.setTitle("Requirement");
+        task.setStartDate(Date.from(LocalDate.of(2017,7,3).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        task.setEndDate(Date.from(LocalDate.of(2017,7,7).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        schedule.add(task);
+
+        task = new entities.Task();
+        task.setTitle("Design");
+        task.setStartDate(Date.from(LocalDate.of(2017,7,10).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        task.setEndDate(Date.from(LocalDate.of(2017,7,14).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        schedule.add(task);
+
+        task = new entities.Task();
+        task.setTitle("Coding");
+        task.setStartDate(Date.from(LocalDate.of(2017,7,17).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        task.setEndDate(Date.from(LocalDate.of(2017,7,21).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        schedule.add(task);
+
+        task = new entities.Task();
+        task.setTitle("Testing");
+        task.setStartDate(Date.from(LocalDate.of(2017,7,31).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        task.setEndDate(Date.from(LocalDate.of(2017,8,4).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        schedule.add(task);
+
+        //Create Chart
+        TaskSeries estimateSeries = GanttChartDatasetFactory.CreateSeries("Esimated Date", schedule);
+        IntervalCategoryDataset data = GanttChartDatasetFactory.CreateDataSet(estimateSeries);
+
+        return data;
+    }
     private IntervalCategoryDataset getCategoryDataset() {
 
-        TaskSeries series1 = new TaskSeries("Estimated Date"); series1.add(new Task("Requirement",
+        TaskSeries series1 = new TaskSeries("Estimated Date");
+        series1.add(new Task("Requirement",
                 Date.from(LocalDate.of(2017,7,3).atStartOfDay().toInstant(ZoneOffset.UTC)),
                 Date.from(LocalDate.of(2017, 7,7).atStartOfDay().toInstant(ZoneOffset.UTC))
         ));
@@ -84,7 +122,8 @@ public class GanttChartDemo  extends JFrame {
         ));
 
         TaskSeriesCollection dataset = new TaskSeriesCollection();
-        dataset.add(series1);dataset.add(series2);
+        dataset.add(series1);
+        dataset.add(series2);
         return dataset;
     }
 

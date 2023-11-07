@@ -3,7 +3,7 @@ package entities;
 
 import java.util.*;
 
-public class Task {
+public class Task implements Interface.Task {
 
 
     //region private members
@@ -14,6 +14,9 @@ public class Task {
     private int priority;
     private List<Object> assignees;
     private List<Object> resources;
+
+    Date startDate;
+    Date endDate;
     //resources
     //todo okay but how --some container
 
@@ -26,7 +29,7 @@ public class Task {
     //region Constructor
     public Task(String title, String description, int priority) {
 
-        this.taskID = taskCount;
+        this.taskID = taskCount; //must check that TaskID is unique
         taskCount++;
 
         this.title = title;
@@ -74,6 +77,16 @@ public class Task {
         return title;
     }
 
+    @Override
+    public Date getStartDate() {
+        return startDate;
+    }
+
+    @Override
+    public Date getEndDate() {
+        return endDate;
+    }
+
     //endregion
 
 
@@ -107,6 +120,22 @@ public class Task {
 
     public void setCompleted(boolean completed) {
         this.completed = completed;
+    }
+
+    /**
+     *
+     * @param startDate, java.util.Date. This is not equivalent to the java.sql.Date
+     */
+    public void setStartDate(Date startDate) {
+        this.startDate = startDate;
+    }
+
+    /**
+     *
+     * @param endDate java.util.Date. This is not equivalent to java.sql.Date
+     */
+    public void setEndDate(Date endDate) {
+        this.endDate = endDate;
     }
 
     //endregion
