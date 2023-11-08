@@ -1,8 +1,6 @@
 package container;
 
-import entities.Resource;
-import entities.Task;
-
+import Interface.Task;
 import java.util.*;
 
 /**

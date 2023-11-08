@@ -3,12 +3,15 @@ package UI.Charts;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 
 import Reports.GanttChartDatasetFactory;
+import container.TaskContainer;
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
@@ -23,6 +26,7 @@ public class GanttChartDemo  extends JFrame {
 
     public GanttChartDemo(String title) {
         super(title);
+
         // Create dataset
         IntervalCategoryDataset dataset = createSampleProject();
 
@@ -37,36 +41,60 @@ public class GanttChartDemo  extends JFrame {
         setContentPane(panel);
     }
 
+    private IntervalCategoryDataset loadProjectData()
+    {
+        ArrayList<Interface.Task> sortedByDate = TaskContainer.getInstance().getTasks();
+        Collections.sort(sortedByDate, new Comparator<Interface.Task>() {
+            @Override
+            public int compare(Interface.Task o1, Interface.Task o2) {
+                return o1.getStartDate().compareTo(o2.getStartDate());
+            }
+        });
+
+        TaskSeries estimateSeries = GanttChartDatasetFactory.CreateSeries("Project Timeline", sortedByDate);
+        IntervalCategoryDataset data = GanttChartDatasetFactory.CreateDataSet(estimateSeries);
+
+        return data;
+    }
+
     private IntervalCategoryDataset createSampleProject()
     {
         //Create tasks
-        ArrayList<Interface.Task> schedule = new ArrayList<>();
+
         entities.Task task = new entities.Task();
         task.setTitle("Requirement");
         task.setStartDate(Date.from(LocalDate.of(2017,7,3).atStartOfDay().toInstant(ZoneOffset.UTC)));
         task.setEndDate(Date.from(LocalDate.of(2017,7,7).atStartOfDay().toInstant(ZoneOffset.UTC)));
-        schedule.add(task);
+        TaskContainer.getInstance().addTask(task);
 
         task = new entities.Task();
         task.setTitle("Design");
         task.setStartDate(Date.from(LocalDate.of(2017,7,10).atStartOfDay().toInstant(ZoneOffset.UTC)));
         task.setEndDate(Date.from(LocalDate.of(2017,7,14).atStartOfDay().toInstant(ZoneOffset.UTC)));
-        schedule.add(task);
+        TaskContainer.getInstance().addTask(task);
 
         task = new entities.Task();
         task.setTitle("Coding");
         task.setStartDate(Date.from(LocalDate.of(2017,7,17).atStartOfDay().toInstant(ZoneOffset.UTC)));
         task.setEndDate(Date.from(LocalDate.of(2017,7,21).atStartOfDay().toInstant(ZoneOffset.UTC)));
-        schedule.add(task);
+        TaskContainer.getInstance().addTask(task);
 
         task = new entities.Task();
         task.setTitle("Testing");
         task.setStartDate(Date.from(LocalDate.of(2017,7,31).atStartOfDay().toInstant(ZoneOffset.UTC)));
         task.setEndDate(Date.from(LocalDate.of(2017,8,4).atStartOfDay().toInstant(ZoneOffset.UTC)));
-        schedule.add(task);
+        TaskContainer.getInstance().addTask(task);
 
         //Create Chart
-        TaskSeries estimateSeries = GanttChartDatasetFactory.CreateSeries("Esimated Date", schedule);
+        ArrayList<Interface.Task> sortedByDate = TaskContainer.getInstance().getTasks();
+        Collections.sort(sortedByDate, new Comparator<Interface.Task>() {
+            @Override
+            public int compare(Interface.Task o1, Interface.Task o2) {
+                return o1.getStartDate().compareTo(o2.getStartDate());
+            }
+        });
+
+        TaskSeries estimateSeries = GanttChartDatasetFactory.CreateSeries("Esimated Date", sortedByDate);
         IntervalCategoryDataset data = GanttChartDatasetFactory.CreateDataSet(estimateSeries);
 
         return data;

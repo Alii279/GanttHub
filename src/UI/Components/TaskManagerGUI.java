@@ -8,7 +8,7 @@ import java.util.ArrayList;
 
 public class TaskManagerGUI {
     //Instance Variables
-    private ArrayList<Task> taskList;
+    private ArrayList<Interface.Task> taskList;
     private JTextArea taskTextArea;
     private JPanel taskOptionsArea;
     private JFrame frame;
@@ -100,10 +100,10 @@ public class TaskManagerGUI {
      */
     public void updateTaskList() {
         taskTextArea.setText("");
-        for (Task t:taskList) {
-            taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
-                    + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
-                    t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks() + "\n\n");
+        for (Interface.Task t: taskList) {
+            taskTextArea.append("Is task completed: " + ((Task)t).status() + "\nTask: " + t.getTitle()
+                    + "\nID: " + t.getTaskID() + "\nDescription: " + ((Task)t).getDescription() + "\nMembers: " +
+                    ((Task)t).getAssignees() + "\nPriority: " + ((Task)t).getPriority() + "\nSubtasks: " + ((Task)t).getSubTasks() + "\n\n");
         }
         frame.pack();
     }
@@ -143,7 +143,7 @@ public class TaskManagerGUI {
             }
         };
         try {
-            c.execute(this, taskList.get(option));
+            c.execute(this, (Task) taskList.get(option));
         } catch (IndexOutOfBoundsException e) {
             c.execute(this, null);
         }
