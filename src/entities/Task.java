@@ -1,6 +1,7 @@
 package entities;
 
 
+import java.time.LocalDate;
 import java.util.*;
 
 public class Task {
@@ -21,9 +22,9 @@ public class Task {
 
     private String title;
 
-    private String startDate;
+    private LocalDate startDate;
 
-    private String endDate;
+    private LocalDate endDate;
 
     //endregion
 
@@ -78,9 +79,9 @@ public class Task {
         return title;
     }
 
-    public String getStartDate() { return startDate; }
+    public LocalDate getStartDate() { return startDate; }
 
-    public String getEndDate() { return endDate; }
+    public LocalDate getEndDate() { return endDate; }
 
     //endregion
 
@@ -117,11 +118,11 @@ public class Task {
         this.completed = completed;
     }
 
-    public void setStartDate(String d) {
+    public void setStartDate(LocalDate d) {
         startDate = d;
     }
 
-    public void setEndDate(String d) {
+    public void setEndDate(LocalDate d) {
         endDate = d;
     }
 

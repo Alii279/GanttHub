@@ -2,7 +2,8 @@ package commands;
 import UI.Components.*;
 import entities.Task;
 
-import java.util.Date;
+import java.time.DateTimeException;
+import java.time.LocalDate;
 
 public class addTask extends Command {
 
@@ -16,8 +17,16 @@ public class addTask extends Command {
         t.setTitle(taskManager.getTitleField().getText());
         t.setDescription(taskManager.getDescriptionArea().getText());
         t.setAssignees(taskManager.getMemberTextArea().getText());
-        t.setStartDate(taskManager.getStartDateField().getText());
-        t.setEndDate(taskManager.getEndDateField().getText());
+        try {
+            t.setStartDate(LocalDate.parse(taskManager.getStartDateField().getText()));
+        } catch (DateTimeException e) {
+            t.setStartDate(null);
+        }
+        try {
+            t.setEndDate(LocalDate.parse(taskManager.getEndDateField().getText()));
+        } catch (DateTimeException e) {
+            t.setEndDate(null);
+        }
         try {
             t.setPriority(Integer.parseInt(taskManager.getPriorityField().getText()));
         } catch (NumberFormatException e) {

@@ -50,14 +50,14 @@ public class TaskManagerGUI {
         inputPanel.add(descriptionArea);
 
         memberTextArea = new JTextArea(5, 18);
-        inputPanel.add(new JLabel("Team Leader:"));
+        inputPanel.add(new JLabel("Members:"));
         inputPanel.add(memberTextArea);
 
-        startDateField = new JTextField(9);
+        startDateField = new JTextField("YYYY-MM-DD", 10);
         inputPanel.add(new JLabel("Start Date:"));
         inputPanel.add(startDateField);
 
-        endDateField = new JTextField(9);
+        endDateField = new JTextField("YYYY-MM-DD",10);
         inputPanel.add(new JLabel("End Date:"));
         inputPanel.add(endDateField);
 
