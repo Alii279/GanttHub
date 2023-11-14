@@ -1,9 +1,12 @@
 package container;
 
 import entities.Resource;
+import entities.Task;
 
+import java.util.ArrayList;
 import java.util.Dictionary;
 import java.util.Hashtable;
+import java.util.Map;
 
 /**
  * A container for all the resources associated with a project.
@@ -13,7 +16,7 @@ public class ResourceContainer {
 
     private static ResourceContainer instance;
 
-    Dictionary<Integer, Resource> resources;
+    Map<Integer, Resource> resources;
     private ResourceContainer()
     {
         resources = new Hashtable<>();
@@ -37,6 +40,18 @@ public class ResourceContainer {
     public Resource removeResourceById(int id)
     {
         return resources.remove(id);
+    }
+
+    public ArrayList<Resource> getAllProjectResource()
+    {
+        ArrayList<Resource> list = new ArrayList<>();
+
+        for ( Map.Entry<Integer, Resource> entry : resources.entrySet() )
+        {
+            list.add(entry.getValue());
+        }
+
+        return list;
     }
 
     public void add(Resource res)
