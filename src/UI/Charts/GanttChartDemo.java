@@ -44,6 +44,8 @@ public class GanttChartDemo  extends JFrame {
     private IntervalCategoryDataset loadProjectData()
     {
         ArrayList<Interface.Task> sortedByDate = TaskContainer.getInstance().getTasks();
+
+        //sort tasks to display by increasing date
         Collections.sort(sortedByDate, new Comparator<Interface.Task>() {
             @Override
             public int compare(Interface.Task o1, Interface.Task o2) {
@@ -81,9 +83,16 @@ public class GanttChartDemo  extends JFrame {
 
         task = new entities.Task();
         task.setTitle("Testing");
+        task.setStartDate(Date.from(LocalDate.of(2017,7,24).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        task.setEndDate(Date.from(LocalDate.of(2017,7,28).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        TaskContainer.getInstance().addTask(task);
+
+        task = new entities.Task();
+        task.setTitle("Deployment");
         task.setStartDate(Date.from(LocalDate.of(2017,7,31).atStartOfDay().toInstant(ZoneOffset.UTC)));
         task.setEndDate(Date.from(LocalDate.of(2017,8,4).atStartOfDay().toInstant(ZoneOffset.UTC)));
         TaskContainer.getInstance().addTask(task);
+
 
         //Create Chart
         ArrayList<Interface.Task> sortedByDate = TaskContainer.getInstance().getTasks();
