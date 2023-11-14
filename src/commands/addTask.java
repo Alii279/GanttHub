@@ -18,20 +18,14 @@ public class addTask extends Command {
         t.setDescription(taskManager.getDescriptionArea().getText());
         t.setAssignees(taskManager.getMemberTextArea().getText());
         try {
-            t.setStartDate(LocalDate.parse(taskManager.getStartDateField().getText()));
-        } catch (DateTimeException e) {
-            t.setStartDate(null);
-        }
-        try {
-            t.setEndDate(LocalDate.parse(taskManager.getEndDateField().getText()));
-        } catch (DateTimeException e) {
-            t.setEndDate(null);
-        }
-        try {
             t.setPriority(Integer.parseInt(taskManager.getPriorityField().getText()));
         } catch (NumberFormatException e) {
             t.setPriority(0);
         }
+        t.setStartDate(LocalDate.now());
+        t.setEndDate(LocalDate.now());
+        t.setActualStartDate(LocalDate.now());
+        t.setActualEndDate(LocalDate.now());
         taskManager.addTaskToContainer(t);
         taskManager.updateTaskList();
     }

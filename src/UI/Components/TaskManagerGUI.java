@@ -4,6 +4,7 @@ import container.TaskContainer;
 import entities.Task;
 import javax.swing.*;
 import java.awt.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class TaskManagerGUI {
@@ -51,15 +52,7 @@ public class TaskManagerGUI {
 
         memberTextArea = new JTextArea(5, 18);
         inputPanel.add(new JLabel("Members:"));
-        inputPanel.add(memberTextArea);
-
-        startDateField = new JTextField("YYYY-MM-DD", 10);
-        inputPanel.add(new JLabel("Start Date:"));
-        inputPanel.add(startDateField);
-
-        endDateField = new JTextField("YYYY-MM-DD",10);
-        inputPanel.add(new JLabel("End Date:"));
-        inputPanel.add(endDateField);
+        inputPanel.add(memberTextArea);;
 
         JButton addButton = new JButton("Add Task");
         addButton.addActionListener(e -> executeCommand(0));
@@ -99,6 +92,10 @@ public class TaskManagerGUI {
         editMemberButton.addActionListener(e -> executeCommand(3));
         taskOptionsArea.add(editMemberButton);
 
+        JButton editDateButton = new JButton("Edit Date");
+        editDateButton.addActionListener(e -> executeCommand(9));
+        taskOptionsArea.add(editDateButton);
+
         JButton removeButton = new JButton("Remove Task");
         removeButton.addActionListener(e -> executeCommand(1));
         taskOptionsArea.add(removeButton);
@@ -113,7 +110,8 @@ public class TaskManagerGUI {
             taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
                     + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
                     t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks()
-                    + "\nStart Date: " + t.getStartDate() + "\nEnd Date: " + t.getEndDate() + "\n\n");
+                    + "\nEstimated start and end dates: " + t.getStartDate() + " to " + t.getEndDate()
+                    + "\nActual start and end dates: " + t.getActualStartDate() + " to " + t.getActualEndDate() + "\n\n");
         }
         frame.pack();
     }
@@ -124,6 +122,12 @@ public class TaskManagerGUI {
      */
     public void checkTask(Task t) {
         t.setCompleted(!t.status());
+        if(t.status()) {
+            t.setActualEndDate(LocalDate.now());
+        }
+        else {
+            t.setActualEndDate(null);
+        }
         updateTaskList();
     }
 
@@ -148,6 +152,10 @@ public class TaskManagerGUI {
                 }
                 else if (commandNumber == 3) {
                     editMember e = new editMember();
+                    e.execute(taskManagerGUI, t);
+                }
+                else {
+                    editDate e = new editDate();
                     e.execute(taskManagerGUI, t);
                 }
             }

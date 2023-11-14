@@ -25,7 +25,7 @@ public class Task {
     private LocalDate startDate;
 
     private LocalDate endDate;
-    
+
     private LocalDate actualStartDate;
 
     private LocalDate actualEndDate;
@@ -87,6 +87,9 @@ public class Task {
 
     public LocalDate getEndDate() { return endDate; }
 
+    public LocalDate getActualStartDate() { return actualStartDate; }
+
+    public LocalDate getActualEndDate() { return actualEndDate; }
     //endregion
 
 
@@ -130,6 +133,11 @@ public class Task {
         endDate = d;
     }
 
+    public void setActualStartDate(LocalDate d) {
+        actualStartDate = d;
+    }
+
+    public void setActualEndDate(LocalDate d) { actualEndDate = d; }
     //endregion
 
     //methods to remove a subtask
