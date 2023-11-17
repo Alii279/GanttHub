@@ -6,6 +6,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class TaskManagerGUI {
     //Instance Variables
@@ -19,6 +21,7 @@ public class TaskManagerGUI {
     private JTextArea memberTextArea;
     private JTextField startDateField;
     private JTextField endDateField;
+    private JButton openResourceFrameBtn;
     private int option;
 
     /**
@@ -122,13 +125,7 @@ public class TaskManagerGUI {
      */
     public void checkTask(Task t) {
         t.setCompleted(!t.status());
-        if(t.status()) {
-            t.setActualEndDate(LocalDate.now());
-        }
-        else {
-            t.setActualEndDate(null);
-        }
-        updateTaskList();
+        updateTextDisplay();
     }
 
     /**
