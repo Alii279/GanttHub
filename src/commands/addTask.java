@@ -27,6 +27,6 @@ public class addTask extends Command {
         t.setActualStartDate(LocalDate.now());
         t.setActualEndDate(LocalDate.now());
         taskManager.addTaskToContainer(t);
-        taskManager.updateTaskList();
+        taskManager.updateTextDisplay();
     }
 }
