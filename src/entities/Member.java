@@ -18,5 +18,10 @@ public class Member {
 
         assert testName.equals(member.name): "Setter for name is not working correctly!";
         assert testRole.equals(member.role): "Setter for role is not working correctly!";
+
+        // if both strings are empty
+        member = new Member("", "");
+        assert "".equals(member.name): "Setter for name is not working correctly if it is an empty string!";
+        assert "".equals(member.role): "Setter for role is not working correctly! if it is an empty string";
     }
 }
