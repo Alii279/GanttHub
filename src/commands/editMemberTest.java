@@ -14,6 +14,19 @@ public class editMemberTest {
     public static void testExecute(){
         // create a sample TaskManagerGUI and Task
         TaskManagerGUI mockTaskManagerGUI = new mockTaskManagerGUI;
+        Task mockTask = new Task();
+
+        // instance for editMemeber:
+        editMember mockEditMember = new editMember();
+
+        /*
+        editMember.execute(mockTaskManagerGUI, mockTask);
+
+        // Verify that setAssignees and updateTaskList were called on the mockTaskManagerGUI and mockTask
+        assert ((MockTaskManagerGUI) mockTaskManagerGUI).isUpdateTaskListCalled();
+        assert "John Doe".equals(mockTask.getAssignees().get(0));
+        */
+
     }
 
     // Mock TaskManagerGUI
