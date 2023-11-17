@@ -8,7 +8,7 @@ import java.util.ArrayList;
 
 public class TaskManagerGUI {
     //Instance Variables
-    private ArrayList<Interface.Task> taskList;
+    private ArrayList<Task> taskList;
     private JTextArea taskTextArea;
     private JPanel taskOptionsArea;
     private JFrame frame;

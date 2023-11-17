@@ -43,15 +43,10 @@ public class GanttChartDemo  extends JFrame {
 
     private IntervalCategoryDataset loadProjectData()
     {
-        ArrayList<Interface.Task> sortedByDate = TaskContainer.getInstance().getTasks();
+        ArrayList<entities.Task> sortedByDate = TaskContainer.getInstance().getTasks();
 
         //sort tasks to display by increasing date
-        Collections.sort(sortedByDate, new Comparator<Interface.Task>() {
-            @Override
-            public int compare(Interface.Task o1, Interface.Task o2) {
-                return o1.getStartDate().compareTo(o2.getStartDate());
-            }
-        });
+        Collections.sort(sortedByDate);
 
         TaskSeries estimateSeries = GanttChartDatasetFactory.CreateSeries("Project Timeline", sortedByDate);
         IntervalCategoryDataset data = GanttChartDatasetFactory.CreateDataSet(estimateSeries);
@@ -85,6 +80,12 @@ public class GanttChartDemo  extends JFrame {
         task.setTitle("Testing");
         task.setStartDate(Date.from(LocalDate.of(2017,7,24).atStartOfDay().toInstant(ZoneOffset.UTC)));
         task.setEndDate(Date.from(LocalDate.of(2017,7,28).atStartOfDay().toInstant(ZoneOffset.UTC)));
+
+        entities.Task subtask = new entities.Task();
+        subtask.setTitle("Testing-Subtask");
+        subtask.setStartDate(Date.from(LocalDate.of(2017,7,25).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        subtask.setEndDate(Date.from(LocalDate.of(2017,7,26).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        task.addSubTask(subtask);
         TaskContainer.getInstance().addTask(task);
 
         task = new entities.Task();
@@ -95,13 +96,8 @@ public class GanttChartDemo  extends JFrame {
 
 
         //Create Chart
-        ArrayList<Interface.Task> sortedByDate = TaskContainer.getInstance().getTasks();
-        Collections.sort(sortedByDate, new Comparator<Interface.Task>() {
-            @Override
-            public int compare(Interface.Task o1, Interface.Task o2) {
-                return o1.getStartDate().compareTo(o2.getStartDate());
-            }
-        });
+        ArrayList<entities.Task> sortedByDate = TaskContainer.getInstance().getTasks();
+        Collections.sort(sortedByDate);
 
         TaskSeries estimateSeries = GanttChartDatasetFactory.CreateSeries("Esimated Date", sortedByDate);
         IntervalCategoryDataset data = GanttChartDatasetFactory.CreateDataSet(estimateSeries);

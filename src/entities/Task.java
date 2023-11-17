@@ -3,14 +3,14 @@ package entities;
 
 import java.util.*;
 
-public class Task implements Interface.Task {
+public class Task implements Interface.Task, Comparable<Task> {
 
 
     //region private members
     private static int taskCount = 0; //this is going to be tricky when loading a file ugh
     private int taskID;
     private String description;
-    private Dictionary<Integer, Task> subTasks;
+    private Map<Integer, Task> subTasks;
     private int priority;
     private List<Object> assignees;
     private List<Object> resources;
@@ -55,7 +55,7 @@ public class Task implements Interface.Task {
         return description;
     }
 
-    public Dictionary<Integer, Task> getSubTasks() {
+    public Map<Integer, Task> getSubTasks() {
         return subTasks;
     }
 
@@ -204,5 +204,11 @@ public class Task implements Interface.Task {
             System.out.println("Error in removeSubTask: task was not removed");
 
     }
+
     //endregion
+
+    @Override
+    public int compareTo(Task o) {
+        return this.getStartDate().compareTo(o.getStartDate());
+    }
 }
