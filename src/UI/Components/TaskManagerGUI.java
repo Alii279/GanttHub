@@ -4,11 +4,9 @@ import container.TaskContainer;
 import entities.Task;
 import javax.swing.*;
 import java.awt.*;
-import java.nio.ByteOrder;
 
 public class TaskManagerGUI {
     //Instance Variables
-    private TaskContainer taskList;
     private JTextArea taskTextArea;
     private JPanel taskOptionsArea;
     private JFrame frame;
@@ -27,7 +25,6 @@ public class TaskManagerGUI {
      * Creates areas for showing tasks and adding them
      */
     public TaskManagerGUI() {
-        taskList = new TaskContainer();
         taskOptionsArea = new JPanel();
 
         frame = new JFrame("Task Manager");
@@ -96,8 +93,8 @@ public class TaskManagerGUI {
         optionField.addActionListener(e -> {
             try {
                 option = Integer.parseInt(optionField.getText());
-                if (option >= taskList.size()) {
-                    option = taskList.size() - 1;
+                if (option >= TaskContainer.getInstance().size()) {
+                    option = TaskContainer.getInstance().size() - 1;
                 }
             } catch (NumberFormatException n) {
                 option = 0;
@@ -130,7 +127,7 @@ public class TaskManagerGUI {
         taskTextArea.setText("");
         int progress1 = (int) getProgress();
 
-        for (Task t:taskList.getTasks()) {
+        for (Task t:TaskContainer.getInstance().getTasks()) {
             taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
                     + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
                     t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks() + "\n\n");
@@ -157,7 +154,7 @@ public class TaskManagerGUI {
     }
 
     public double getProgress(){
-        return ((double) (trueTasks)/(double)taskList.size())*100;
+        return ((double) (trueTasks)/(double)TaskContainer.getInstance().size())*100;
     }
 
     /**
@@ -194,7 +191,7 @@ public class TaskManagerGUI {
             }
         };
         try {
-            c.execute(this, taskList.getTask(option));
+            c.execute(this, TaskContainer.getInstance().getTask(option));
         } catch (IndexOutOfBoundsException e) {
             c.execute(this, null);
         }
@@ -219,15 +216,15 @@ public class TaskManagerGUI {
     public JTextArea getSubTaskTextArea(){return subTaskTextArea;}
 
     public void addTaskToContainer(Task t){
-        taskList.addTask(t);
+        TaskContainer.getInstance().addTask(t);
     }
 
     public int tasksSize(){
-        return taskList.size();
+        return TaskContainer.getInstance().size();
     }
 
     public void removeTaskFromContainer(int subID){
-        taskList.removeTask(subID);
+        TaskContainer.getInstance().removeTask(subID);
     }
 
     public static void main(String[] args) {
