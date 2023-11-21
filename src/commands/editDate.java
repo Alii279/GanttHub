@@ -2,7 +2,6 @@ package commands;
 
 import UI.Components.TaskManagerGUI;
 import entities.Task;
-
 import javax.swing.*;
 import java.awt.*;
 import java.time.DateTimeException;
@@ -47,7 +46,7 @@ public class editDate extends Command{
         JTextField actStartDateField = new JTextField(LocalDate.now().toString(), 10);
         actStartDateField.addActionListener(e -> {
             try {
-                t.setStartDate(LocalDate.parse(actStartDateField.getText()));
+                t.setActualStartDate(LocalDate.parse(actStartDateField.getText()));
             } catch (DateTimeException d) {
             }
             taskManagerGUI.updateTaskList();
@@ -59,7 +58,7 @@ public class editDate extends Command{
         JTextField actEndDateField = new JTextField(LocalDate.now().toString(), 10);
         actEndDateField.addActionListener(e -> {
             try {
-                t.setEndDate(LocalDate.parse(actEndDateField.getText()));
+                t.setActualEndDate(LocalDate.parse(actEndDateField.getText()));
             } catch (DateTimeException d) {
             }
             taskManagerGUI.updateTaskList();
