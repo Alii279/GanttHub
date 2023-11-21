@@ -1,9 +1,16 @@
 package UI.Components;
 import commands.*;
+import container.ResourceContainer;
 import container.TaskContainer;
+import entities.Resource;
 import entities.Task;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.time.LocalDate;
+
 
 public class TaskManagerGUI {
     //Instance Variables
@@ -14,8 +21,13 @@ public class TaskManagerGUI {
     private JTextField priorityField;
     private JTextArea descriptionArea;
     private JTextArea memberTextArea;
+<<<<<<< src/UI/Components/TaskManagerGUI.java
     private JTextArea subTaskTextArea;
     private JProgressBar progress;
+=======
+
+    private JButton openResourceFrameBtn;
+>>>>>>> src/UI/Components/TaskManagerGUI.java
     private int option;
 
     // hold the amount of finished tasks in the taskList
@@ -114,27 +126,93 @@ public class TaskManagerGUI {
         removeButton.addActionListener(e -> executeCommand(1));
         taskOptionsArea.add(removeButton);
 
+<<<<<<< src/UI/Components/TaskManagerGUI.java
         // add the subtask to the task in the taskList
         JButton subTaskButton = new JButton("Add Subtask");
         subTaskButton.addActionListener(e -> executeCommand(4));
         taskOptionsArea.add(subTaskButton);
+=======
+        //maybe put this somewhere else
+        openResourceFrameBtn = new JButton("Add Resource to Project");
+        openResourceFrameBtn.addActionListener( e ->
+        {
+            javax.swing.SwingUtilities.invokeLater(new Runnable() {
+                public void run() {
+                    AddResourcePanel.createAndShowGUI().addWindowListener(
+                            new java.awt.event.WindowAdapter()
+                            {
+                                @Override
+                                public void windowClosing(java.awt.event.WindowEvent windowEvent)
+                                {
+                                    updateTextDisplay(); //update display on frame close
+                                }
+                            }
+                    );
+                }
+
+
+            });
+        });
+        
+        taskOptionsArea.add(openResourceFrameBtn);
+>>>>>>> src/UI/Components/TaskManagerGUI.java
     }
 
     /**
      * prints a complete list of all tasks. Make sure to use this every time a task is updated
      */
+<<<<<<< src/UI/Components/TaskManagerGUI.java
     public void updateTaskList() {
         taskTextArea.setText("");
         int progress1 = (int) getProgress();
 
         for (Task t:TaskContainer.getInstance().getTasks()) {
+=======
+    private void updateTaskList() {
+        for (Task t:taskList) {
+>>>>>>> src/UI/Components/TaskManagerGUI.java
             taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
                     + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
                     t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks() + "\n\n");
         }
+<<<<<<< src/UI/Components/TaskManagerGUI.java
 
         progress.setValue(progress1);
 
+=======
+    }
+
+    private void updateProjectInfoTaskDisplay()
+    {
+        taskTextArea.append("Project Title: TODO\n"); //TODO make project object and list project specifics
+    }
+
+    private void updateResourcesTextDisplay()
+    {
+        taskTextArea.append("Project Resources\n");
+        ArrayList<Resource> resources = ResourceContainer.getInstance().getAllProjectResource();
+
+        for ( Resource r : resources )
+        {
+            taskTextArea.append( "Resource Title: " + r.getTitle() + "\n"
+                                +"ID: "             + r.getId() + "\n"
+                                +"Cost: "           + r.getCost() + "\n"
+                                +"Run Cost: "       + r.getHourlyRuntimeCost() + "\n"
+                                                    + r.getDescription() + "\n"
+            );
+        }
+
+        taskTextArea.append("\n");
+
+    }
+
+    public void updateTextDisplay()
+    {
+        taskTextArea.setText("");
+        updateProjectInfoTaskDisplay();
+        updateResourcesTextDisplay();
+        updateTaskList();
+>>>>>>> src/UI/Components/TaskManagerGUI.java
         frame.pack();
     }
 
@@ -150,7 +228,7 @@ public class TaskManagerGUI {
             trueTasks++;
         }
         t.setCompleted(!t.status());
-        updateTaskList();
+        updateTextDisplay();
     }
 
     public double getProgress(){

@@ -21,6 +21,6 @@ public class addTask extends Command {
             t.setPriority(0);
         }
         taskManager.addTaskToContainer(t);
-        taskManager.updateTaskList();
+        taskManager.updateTextDisplay();
     }
 }
