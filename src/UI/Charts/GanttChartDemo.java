@@ -84,8 +84,21 @@ public class GanttChartDemo  extends JFrame {
         entities.Task subtask = new entities.Task();
         subtask.setTitle("Testing-Subtask");
         subtask.setStartDate(LocalDate.of(2017,7,25));
-        subtask.setEndDate(LocalDate.of(2017,7,26));
+        subtask.setEndDate(LocalDate.of(2017,7,28));
         task.addSubTask(subtask);
+
+        entities.Task subsubtask = new entities.Task();
+        subsubtask.setTitle("Testing-SubSubtask");
+        subsubtask.setStartDate(LocalDate.of(2017,7,26));
+        subsubtask.setEndDate(LocalDate.of(2017,7,28));
+        subtask.addSubTask(subsubtask);
+
+        entities.Task s = new entities.Task();
+        s.setTitle("Testing-subsubsub");
+        s.setStartDate(LocalDate.of(2017,7,26));
+        s.setEndDate(LocalDate.of(2017,7,27));
+        subsubtask.addSubTask(s);
+
         TaskContainer.getInstance().addTask(task);
 
         task = new entities.Task();
@@ -103,61 +116,6 @@ public class GanttChartDemo  extends JFrame {
         IntervalCategoryDataset data = GanttChartDatasetFactory.CreateDataSet(estimateSeries);
 
         return data;
-    }
-    private IntervalCategoryDataset getCategoryDataset() {
-
-        TaskSeries series1 = new TaskSeries("Estimated Date");
-        series1.add(new Task("Requirement",
-                Date.from(LocalDate.of(2017,7,3).atStartOfDay().toInstant(ZoneOffset.UTC)),
-                Date.from(LocalDate.of(2017, 7,7).atStartOfDay().toInstant(ZoneOffset.UTC))
-        ));
-
-        series1.add(new Task("Design",Date.from(LocalDate.of(2017, 7,10).atStartOfDay().toInstant(ZoneOffset.UTC)),
-                Date.from(LocalDate.of(2017, 7, 14).atStartOfDay().toInstant(ZoneOffset.UTC))
-        ));
-
-        series1.add(new Task("Coding",Date.from(LocalDate.of(2017, 7,17).atStartOfDay().toInstant(ZoneOffset.UTC)),
-                Date.from(LocalDate.of(2017, 7, 21).atStartOfDay().toInstant(ZoneOffset.UTC))
-        ));
-
-        series1.add(new Task("Testing", Date.from(LocalDate.of(2017, 7,24).atStartOfDay().toInstant(ZoneOffset.UTC)),
-                Date.from(LocalDate.of(2017, 7, 28).atStartOfDay().toInstant(ZoneOffset.UTC))
-        ));
-
-        series1.add(new Task("Deployment", Date.from(LocalDate.of(2017, 07,31).atStartOfDay().toInstant(ZoneOffset.UTC)),
-                Date.from(LocalDate.of(2017, 8, 4).atStartOfDay().toInstant(ZoneOffset.UTC))
-        ));
-
-
-        TaskSeries series2 = new TaskSeries("Actual Date");
-        series2.add(new Task("Requirement",Date.from(LocalDate.of(2017, 7,3).atStartOfDay().toInstant(ZoneOffset.UTC)),
-                Date.from(LocalDate.of(2017, 7, 05).atStartOfDay().toInstant(ZoneOffset.UTC))
-        ));
-
-        series2.add(new Task("Design",
-                Date.from(LocalDate.of(2017, 7, 6).atStartOfDay().toInstant(ZoneOffset.UTC)),
-                Date.from(LocalDate.of(2017, 7, 17).atStartOfDay().toInstant(ZoneOffset.UTC))
-        ));
-
-        series2.add(new Task("Coding",
-                Date.from(LocalDate.of(2017, 7, 18).atStartOfDay().toInstant(ZoneOffset.UTC)),
-                Date.from(LocalDate.of(2017, 7, 27).atStartOfDay().toInstant(ZoneOffset.UTC))
-        ));
-
-        series2.add(new Task("Testing",
-                Date.from(LocalDate.of(2017, 7, 28).atStartOfDay().toInstant(ZoneOffset.UTC)),
-                Date.from(LocalDate.of(2017, 8, 1).atStartOfDay().toInstant(ZoneOffset.UTC))
-        ));
-
-        series2.add(new Task("Deployment",
-                Date.from(LocalDate.of(2017, 8, 2).atStartOfDay().toInstant(ZoneOffset.UTC)),
-                Date.from(LocalDate.of(2017, 8, 4).atStartOfDay().toInstant(ZoneOffset.UTC))
-        ));
-
-        TaskSeriesCollection dataset = new TaskSeriesCollection();
-        dataset.add(series1);
-        dataset.add(series2);
-        return dataset;
     }
 
     public static void main(String[] args) {
