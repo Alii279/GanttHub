@@ -122,8 +122,6 @@ public class TaskManagerGUI {
                             }
                     );
                 }
-
-
             });
         });
         
@@ -133,7 +131,7 @@ public class TaskManagerGUI {
     /**
      * prints a complete list of all tasks. Make sure to use this every time a task is updated
      */
-    private void updateTaskList() {
+    public void updateTaskList() {
         for (Task t:taskList) {
             taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
                     + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
