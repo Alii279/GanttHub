@@ -1,4 +1,6 @@
 package UI.Components;
+import UI.Charts.GanttChartDemo;
+import UI.Charts.GanttChartFrame;
 import commands.*;
 import container.ResourceContainer;
 import container.TaskContainer;
@@ -6,9 +8,10 @@ import entities.Resource;
 import entities.Task;
 import javax.swing.*;
 import java.awt.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
 
 public class TaskManagerGUI {
     //Instance Variables
@@ -20,9 +23,11 @@ public class TaskManagerGUI {
     private JTextField priorityField;
     private JTextArea descriptionArea;
     private JTextArea memberTextArea;
-
+    private JTextField startDateField;
+    private JTextField endDateField;
     private JButton openResourceFrameBtn;
     private int option;
+    private JButton openGanttChart;
 
     /**
      * Constructor for the task manager
@@ -33,39 +38,38 @@ public class TaskManagerGUI {
         taskOptionsArea = new JPanel();
 
         frame = new JFrame("Task Manager");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
 
-        taskTextArea = new JTextArea(15, 40);
+        taskTextArea = new JTextArea(30, 40);
         taskTextArea.setEditable(false);
         JScrollPane scrollPane = new JScrollPane(taskTextArea);
         frame.add(scrollPane, BorderLayout.CENTER);
 
         JPanel inputPanel = new JPanel();
-        titleField = new JTextField(20);
+        titleField = new JTextField(18);
         inputPanel.add(new JLabel("Title:"));
         inputPanel.add(titleField);
 
         priorityField = new JTextField(5);
-        inputPanel.add(new JLabel("Priority (Integer):"));
+        inputPanel.add(new JLabel("Priority:"));
         inputPanel.add(priorityField);
 
-        descriptionArea = new JTextArea(5, 20);
+        descriptionArea = new JTextArea(5, 18);
         inputPanel.add(new JLabel("Description:"));
         inputPanel.add(descriptionArea);
 
-        memberTextArea = new JTextArea(5, 20);
+        memberTextArea = new JTextArea(5, 18);
         inputPanel.add(new JLabel("Members:"));
-        inputPanel.add(memberTextArea);
+        inputPanel.add(memberTextArea);;
 
         JButton addButton = new JButton("Add Task");
         addButton.addActionListener(e -> executeCommand(0));
         inputPanel.add(addButton);
 
         frame.add(inputPanel, BorderLayout.SOUTH);
-        frame.add(taskOptionsArea, BorderLayout.EAST);
-        frame.pack();
+        frame.add(taskOptionsArea, BorderLayout.NORTH);
         taskOptions();
+        frame.pack();
         frame.setVisible(true);
     }
 
@@ -74,7 +78,7 @@ public class TaskManagerGUI {
      */
     private void taskOptions() {
         //Area for selecting a task
-        taskOptionsArea.add(new JLabel("Select Task number(Press enter to confirm):"));
+        taskOptionsArea.add(new JLabel("Select Task ID number(Press enter to confirm):"));
         JTextField optionField = new JTextField(5);
         optionField.addActionListener(e -> {
             try {
@@ -96,11 +100,29 @@ public class TaskManagerGUI {
         editMemberButton.addActionListener(e -> executeCommand(3));
         taskOptionsArea.add(editMemberButton);
 
+        JButton editDateButton = new JButton("Edit Date");
+        editDateButton.addActionListener(e -> executeCommand(9));
+        taskOptionsArea.add(editDateButton);
+
         JButton removeButton = new JButton("Remove Task");
         removeButton.addActionListener(e -> executeCommand(1));
         taskOptionsArea.add(removeButton);
 
-        //maybe put this somewhere else
+        openGanttChart = new JButton("Create Project Gantt Chart");
+        openGanttChart.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                SwingUtilities.invokeLater(() -> {
+                    GanttChartFrame gant = new GanttChartFrame("Gantt Chart");
+                    gant.setSize(800, 400);
+                    gant.setLocationRelativeTo(null);
+                    gant.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+                    gant.setVisible(true);
+                });
+            }
+        });
+        taskOptionsArea.add(openGanttChart);
+
         openResourceFrameBtn = new JButton("Add Resource to Project");
         openResourceFrameBtn.addActionListener( e ->
         {
@@ -117,8 +139,6 @@ public class TaskManagerGUI {
                             }
                     );
                 }
-
-
             });
         });
         
@@ -128,18 +148,16 @@ public class TaskManagerGUI {
     /**
      * prints a complete list of all tasks. Make sure to use this every time a task is updated
      */
-    private void updateTaskList() {
+    public void updateTaskList() {
         for (Task t:taskList) {
             taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
                     + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
-                    t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks() + "\n\n");
+                    t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks()
+                    + "\nEstimated start and end dates: " + t.getStartDate() + " to " + t.getEndDate()
+                    + "\nActual start and end dates: " + t.getActualStartDate() + " to " + t.getActualEndDate() + "\n\n");
         }
     }
 
-    private void updateProjectInfoTaskDisplay()
-    {
-        taskTextArea.append("Project Title: TODO\n"); //TODO make project object and list project specifics
-    }
 
     private void updateResourcesTextDisplay()
     {
@@ -163,7 +181,6 @@ public class TaskManagerGUI {
     public void updateTextDisplay()
     {
         taskTextArea.setText("");
-        updateProjectInfoTaskDisplay();
         updateResourcesTextDisplay();
         updateTaskList();
         frame.pack();
@@ -201,10 +218,14 @@ public class TaskManagerGUI {
                     editMember e = new editMember();
                     e.execute(taskManagerGUI, t);
                 }
+                else {
+                    editDate e = new editDate();
+                    e.execute(taskManagerGUI, t);
+                }
             }
         };
         try {
-            c.execute(this, taskList.get(option));
+            c.execute(this, (Task) taskList.get(option));
         } catch (IndexOutOfBoundsException e) {
             c.execute(this, null);
         }
@@ -225,6 +246,12 @@ public class TaskManagerGUI {
 
     public JTextArea getMemberTextArea() {
         return memberTextArea;
+    }
+
+    public JTextField getStartDateField() { return startDateField; }
+
+    public JTextField getEndDateField() {
+        return endDateField;
     }
 
     public void addTaskToContainer(Task t){

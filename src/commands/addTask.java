@@ -2,6 +2,9 @@ package commands;
 import UI.Components.*;
 import entities.Task;
 
+import java.time.DateTimeException;
+import java.time.LocalDate;
+
 public class addTask extends Command {
 
     public addTask() {
@@ -19,6 +22,10 @@ public class addTask extends Command {
         } catch (NumberFormatException e) {
             t.setPriority(0);
         }
+        t.setStartDate(LocalDate.now());
+        t.setEndDate(LocalDate.now());
+        t.setActualStartDate(LocalDate.now());
+        t.setActualEndDate(LocalDate.now());
         taskManager.addTaskToContainer(t);
         taskManager.updateTextDisplay();
     }

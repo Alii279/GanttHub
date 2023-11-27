@@ -1,32 +1,39 @@
 package entities;
 
 
+import java.time.LocalDate;
 import java.util.*;
 
-public class Task {
+public class Task implements Comparable<Task> {
 
 
     //region private members
     private static int taskCount = 0; //this is going to be tricky when loading a file ugh
     private int taskID;
     private String description;
-    private Dictionary<Integer, Task> subTasks;
+    private Map<Integer, Task> subTasks;
     private int priority;
     private List<Object> assignees;
     private List<Object> resources;
-    //resources
-    //todo okay but how --some container
 
     private boolean completed;
 
     private String title;
+
+    private LocalDate startDate;
+
+    private LocalDate endDate;
+
+    private LocalDate actualStartDate;
+
+    private LocalDate actualEndDate;
 
     //endregion
 
     //region Constructor
     public Task(String title, String description, int priority) {
 
-        this.taskID = taskCount;
+        this.taskID = taskCount; //must check that TaskID is unique
         taskCount++;
 
         this.title = title;
@@ -52,7 +59,7 @@ public class Task {
         return description;
     }
 
-    public Dictionary<Integer, Task> getSubTasks() {
+    public Map<Integer, Task> getSubTasks() {
         return subTasks;
     }
 
@@ -74,6 +81,13 @@ public class Task {
         return title;
     }
 
+    public LocalDate getStartDate() { return startDate; }
+
+    public LocalDate getEndDate() { return endDate; }
+
+    public LocalDate getActualStartDate() { return actualStartDate; }
+
+    public LocalDate getActualEndDate() { return actualEndDate; }
     //endregion
 
 
@@ -109,6 +123,19 @@ public class Task {
         this.completed = completed;
     }
 
+    public void setStartDate(LocalDate d) {
+        startDate = d;
+    }
+
+    public void setEndDate(LocalDate d) {
+        endDate = d;
+    }
+
+    public void setActualStartDate(LocalDate d) {
+        actualStartDate = d;
+    }
+
+    public void setActualEndDate(LocalDate d) { actualEndDate = d; }
     //endregion
 
     //methods to remove a subtask
@@ -129,7 +156,9 @@ public class Task {
         return removeSubTask(t.taskID);
     }
 
-
+    public void removeMember(int memberToRemove) {
+        getAssignees().remove(memberToRemove);
+    }
 
     //endregion
 
@@ -175,5 +204,11 @@ public class Task {
             System.out.println("Error in removeSubTask: task was not removed");
 
     }
+
     //endregion
+
+    @Override
+    public int compareTo(Task o) {
+        return this.getStartDate().compareTo(o.getStartDate());
+    }
 }
