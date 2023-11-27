@@ -16,6 +16,10 @@ import org.jfree.chart.JFreeChart;
 import org.jfree.data.category.IntervalCategoryDataset;
 import org.jfree.data.gantt.TaskSeries;
 
+/**
+ * Class for testing Gantt Chart with mock-up data
+ */
+
 public class GanttChartDemo  extends JFrame {
 
     private static final long serialVersionUID = 1L;

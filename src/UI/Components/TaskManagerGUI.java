@@ -1,4 +1,6 @@
 package UI.Components;
+import UI.Charts.GanttChartDemo;
+import UI.Charts.GanttChartFrame;
 import commands.*;
 import container.ResourceContainer;
 import container.TaskContainer;
@@ -25,6 +27,7 @@ public class TaskManagerGUI {
     private JTextField endDateField;
     private JButton openResourceFrameBtn;
     private int option;
+    private JButton openGanttChart;
 
     /**
      * Constructor for the task manager
@@ -64,9 +67,9 @@ public class TaskManagerGUI {
         inputPanel.add(addButton);
 
         frame.add(inputPanel, BorderLayout.SOUTH);
-        frame.add(taskOptionsArea, BorderLayout.EAST);
-        frame.pack();
+        frame.add(taskOptionsArea, BorderLayout.NORTH);
         taskOptions();
+        frame.pack();
         frame.setVisible(true);
     }
 
@@ -105,7 +108,21 @@ public class TaskManagerGUI {
         removeButton.addActionListener(e -> executeCommand(1));
         taskOptionsArea.add(removeButton);
 
-        //maybe put this somewhere else
+        openGanttChart = new JButton("Create Project Gantt Chart");
+        openGanttChart.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                SwingUtilities.invokeLater(() -> {
+                    GanttChartFrame gant = new GanttChartFrame("Gantt Chart");
+                    gant.setSize(800, 400);
+                    gant.setLocationRelativeTo(null);
+                    gant.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+                    gant.setVisible(true);
+                });
+            }
+        });
+        taskOptionsArea.add(openGanttChart);
+
         openResourceFrameBtn = new JButton("Add Resource to Project");
         openResourceFrameBtn.addActionListener( e ->
         {
@@ -141,10 +158,6 @@ public class TaskManagerGUI {
         }
     }
 
-    private void updateProjectInfoTaskDisplay()
-    {
-        taskTextArea.append("Project Title: TODO\n"); //TODO make project object and list project specifics
-    }
 
     private void updateResourcesTextDisplay()
     {
@@ -168,7 +181,6 @@ public class TaskManagerGUI {
     public void updateTextDisplay()
     {
         taskTextArea.setText("");
-        updateProjectInfoTaskDisplay();
         updateResourcesTextDisplay();
         updateTaskList();
         frame.pack();
