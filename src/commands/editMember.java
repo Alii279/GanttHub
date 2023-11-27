@@ -10,12 +10,12 @@ public class editMember {
         JFrame frame = new JFrame("Edit Members");
         JPanel memberOptions = new JPanel();
         //Area for adding a member
-        JLabel addLabel = new JLabel("Add a Member:");
+        JLabel addLabel = new JLabel("Add a Member(Press enter to confirm):");
         memberOptions.add(addLabel);
         JTextField addMembers = new JTextField(20);
         addMembers.addActionListener(e -> {
             t.setAssignees(addMembers.getText());
-            taskManagerGUI.updateTextDisplay();
+            taskManagerGUI.updateTaskList();
         });
         memberOptions.add(addMembers);
         //Area for removing a member
@@ -33,8 +33,6 @@ public class editMember {
         frame.add(memberOptions, BorderLayout.SOUTH);
         frame.pack();
         frame.setVisible(true);
-
     }
 }
-
 

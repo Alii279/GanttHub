@@ -25,7 +25,7 @@ public class editDate extends Command{
                 t.setStartDate(LocalDate.parse(estStartDateField.getText()));
             } catch (DateTimeException d) {
             }
-            taskManagerGUI.updateTaskList();
+            taskManagerGUI.updateTextDisplay();
         });
         dateOptions.add(estStartDateField);
 
@@ -37,7 +37,7 @@ public class editDate extends Command{
                 t.setEndDate(LocalDate.parse(estEndDateField.getText()));
             } catch (DateTimeException d) {
             }
-            taskManagerGUI.updateTaskList();
+            taskManagerGUI.updateTextDisplay();
         });
         dateOptions.add(estEndDateField);
         //Area for adding actual start and end dates
@@ -49,7 +49,7 @@ public class editDate extends Command{
                 t.setActualStartDate(LocalDate.parse(actStartDateField.getText()));
             } catch (DateTimeException d) {
             }
-            taskManagerGUI.updateTaskList();
+            taskManagerGUI.updateTextDisplay();
         });
         dateOptions.add(actStartDateField);
 
@@ -61,7 +61,7 @@ public class editDate extends Command{
                 t.setActualEndDate(LocalDate.parse(actEndDateField.getText()));
             } catch (DateTimeException d) {
             }
-            taskManagerGUI.updateTaskList();
+            taskManagerGUI.updateTextDisplay();
         });
         dateOptions.add(actEndDateField);
         frame.add(dateOptions, BorderLayout.SOUTH);

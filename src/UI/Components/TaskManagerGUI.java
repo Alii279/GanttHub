@@ -8,10 +8,10 @@ import entities.Resource;
 import entities.Task;
 import javax.swing.*;
 import java.awt.*;
-import java.time.LocalDate;
-import java.util.ArrayList;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class TaskManagerGUI {
     //Instance Variables
@@ -23,10 +23,8 @@ public class TaskManagerGUI {
     private JTextField priorityField;
     private JTextArea descriptionArea;
     private JTextArea memberTextArea;
-    private JTextField startDateField;
-    private JTextField endDateField;
-    private JButton openResourceFrameBtn;
     private int option;
+    private JButton openResourceFrameBtn;
     private JButton openGanttChart;
 
     /**
@@ -96,11 +94,15 @@ public class TaskManagerGUI {
         checkBox.addActionListener(e -> executeCommand(2));
         taskOptionsArea.add(checkBox);
 
-        JButton editMemberButton = new JButton("Edit Members");
+        JButton editMemberButton = new JButton("Members");
         editMemberButton.addActionListener(e -> executeCommand(3));
         taskOptionsArea.add(editMemberButton);
 
-        JButton editDateButton = new JButton("Edit Date");
+        JButton dependencyButton = new JButton("Dependencies");
+        dependencyButton.addActionListener(e -> executeCommand(4));
+        taskOptionsArea.add(dependencyButton);
+
+        JButton editDateButton = new JButton("Date");
         editDateButton.addActionListener(e -> executeCommand(9));
         taskOptionsArea.add(editDateButton);
 
@@ -149,12 +151,14 @@ public class TaskManagerGUI {
      * prints a complete list of all tasks. Make sure to use this every time a task is updated
      */
     public void updateTaskList() {
+        taskTextArea.setText("");
         for (Task t:taskList) {
             taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
                     + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
                     t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks()
                     + "\nEstimated start and end dates: " + t.getStartDate() + " to " + t.getEndDate()
-                    + "\nActual start and end dates: " + t.getActualStartDate() + " to " + t.getActualEndDate() + "\n\n");
+                    + "\nActual start and end dates: " + t.getActualStartDate() + " to " + t.getActualEndDate()
+                    + "\nDependencies: " + t.getDependencies() + "\n\n");
         }
     }
 
@@ -187,14 +191,33 @@ public class TaskManagerGUI {
     }
 
     /**
-     * Marks a task as completed
+     * Marks a task as completed, checking if all dependencies are done first
      * @param t task to be completed
      */
     public void checkTask(Task t) {
-        t.setCompleted(!t.status());
-        updateTextDisplay();
+        if (checkDependencies(t)) {
+            t.setCompleted(!t.status());
+        }
+        if(t.status()) {
+            t.setActualEndDate(LocalDate.now());
+        }
+        else {
+            t.setActualEndDate(null);
+        }
+        updateTaskList();
     }
 
+    /**
+     * Helper method for checkTask
+     */
+    private boolean checkDependencies(Task t) {
+        for (int i:t.getDependencies()) {
+            if(!TaskContainer.getInstance().getTask(i).status()) {
+                return false;
+            }
+        }
+        return true;
+    }
     /**
      * Executes a certain command specified by command number
      * @param commandNumber index of command to execute
@@ -216,6 +239,10 @@ public class TaskManagerGUI {
                 }
                 else if (commandNumber == 3) {
                     editMember e = new editMember();
+                    e.execute(taskManagerGUI, t);
+                }
+                else if (commandNumber == 4) {
+                    editDependencies e = new editDependencies();
                     e.execute(taskManagerGUI, t);
                 }
                 else {
@@ -246,12 +273,6 @@ public class TaskManagerGUI {
 
     public JTextArea getMemberTextArea() {
         return memberTextArea;
-    }
-
-    public JTextField getStartDateField() { return startDateField; }
-
-    public JTextField getEndDateField() {
-        return endDateField;
     }
 
     public void addTaskToContainer(Task t){
