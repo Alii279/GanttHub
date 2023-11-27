@@ -60,38 +60,38 @@ public class GanttChartDemo  extends JFrame {
 
         entities.Task task = new entities.Task();
         task.setTitle("Requirement");
-        task.setStartDate(Date.from(LocalDate.of(2017,7,3).atStartOfDay().toInstant(ZoneOffset.UTC)));
-        task.setEndDate(Date.from(LocalDate.of(2017,7,7).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        task.setStartDate(LocalDate.of(2017,7,3));
+        task.setEndDate(LocalDate.of(2017,7,7));
         TaskContainer.getInstance().addTask(task);
 
         task = new entities.Task();
         task.setTitle("Design");
-        task.setStartDate(Date.from(LocalDate.of(2017,7,10).atStartOfDay().toInstant(ZoneOffset.UTC)));
-        task.setEndDate(Date.from(LocalDate.of(2017,7,14).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        task.setStartDate(LocalDate.of(2017,7,10));
+        task.setEndDate(LocalDate.of(2017,7,14));
         TaskContainer.getInstance().addTask(task);
 
         task = new entities.Task();
         task.setTitle("Coding");
-        task.setStartDate(Date.from(LocalDate.of(2017,7,17).atStartOfDay().toInstant(ZoneOffset.UTC)));
-        task.setEndDate(Date.from(LocalDate.of(2017,7,21).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        task.setStartDate(LocalDate.of(2017,7,17));
+        task.setEndDate(LocalDate.of(2017,7,21));
         TaskContainer.getInstance().addTask(task);
 
         task = new entities.Task();
         task.setTitle("Testing");
-        task.setStartDate(Date.from(LocalDate.of(2017,7,24).atStartOfDay().toInstant(ZoneOffset.UTC)));
-        task.setEndDate(Date.from(LocalDate.of(2017,7,28).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        task.setStartDate(LocalDate.of(2017,7,24));
+        task.setEndDate(LocalDate.of(2017,7,28));
 
         entities.Task subtask = new entities.Task();
         subtask.setTitle("Testing-Subtask");
-        subtask.setStartDate(Date.from(LocalDate.of(2017,7,25).atStartOfDay().toInstant(ZoneOffset.UTC)));
-        subtask.setEndDate(Date.from(LocalDate.of(2017,7,26).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        subtask.setStartDate(LocalDate.of(2017,7,25));
+        subtask.setEndDate(LocalDate.of(2017,7,26));
         task.addSubTask(subtask);
         TaskContainer.getInstance().addTask(task);
 
         task = new entities.Task();
         task.setTitle("Deployment");
-        task.setStartDate(Date.from(LocalDate.of(2017,7,31).atStartOfDay().toInstant(ZoneOffset.UTC)));
-        task.setEndDate(Date.from(LocalDate.of(2017,8,4).atStartOfDay().toInstant(ZoneOffset.UTC)));
+        task.setStartDate(LocalDate.of(2017,7,31));
+        task.setEndDate(LocalDate.of(2017,8,4));
         TaskContainer.getInstance().addTask(task);
 
 

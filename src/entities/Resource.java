@@ -64,4 +64,28 @@ public class Resource {
     }
 
     //endregion
+    public static void main(String[] args) {
+        //test getTitle with a resource
+        Resource r = new Resource("a", 2, 3, 4, "b");
+        if (!r.getTitle().equals("a")) {
+            System.out.println("Error in getTitle(), incorrect resource title or none returned");
+        }
+        //test getId
+        if (r.getId() != 2) {
+            System.out.println("Error in getId(), incorrect id or no id returned");
+        }
+        //test getCost
+        if (r.getCost() != 3) {
+            System.out.println("Error in getCost(), incorrect cost or no cost returned");
+        }
+        //test getHourlyRuntimeCost
+        if (r.getHourlyRuntimeCost() != 4) {
+            System.out.println("Error in getHourlyRuntimeCost(), incorrect cost or no cost returned");
+        }
+        //test getDescription
+        if (!r.getDescription().equals("b")) {
+            System.out.println("Error in getDescription(), incorrect description or no description returned");
+        }
+        System.out.println("Testing complete");
+    }
 }

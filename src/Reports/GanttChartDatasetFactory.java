@@ -6,6 +6,8 @@ import org.jfree.data.gantt.TaskSeries;
 import org.jfree.data.gantt.TaskSeriesCollection;
 
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.*;
 
 /**
@@ -49,21 +51,20 @@ public class GanttChartDatasetFactory {
     {
         TaskSeries<String> series = new TaskSeries<String>(name);
 
-        SimpleDateFormat formatter = new SimpleDateFormat("dd MMMM yyyy");
-
         for ( entities.Task t : tasks)
         {
-            Task task = new Task(t.getTitle() + " " + formatter.format(t.getStartDate())
-                    + "-" + formatter.format(t.getEndDate())
-                    , t.getStartDate(), t.getEndDate());
+            Task task = new Task(t.getTitle()
+                    , Date.from(t.getStartDate().atStartOfDay().toInstant(ZoneOffset.UTC)),
+                    Date.from(t.getEndDate().atStartOfDay().toInstant(ZoneOffset.UTC)) );
 
+            //Date.from(LocalDate.of(2017,8,4).atStartOfDay().toInstant(ZoneOffset.UTC))
             series.add( task ); //resolution is only to the day. Can also add specific time if needed
 
             List<entities.Task> subtasks = getAllSubtasks(t);
 
             for ( entities.Task st : subtasks )
             {
-                series.add( new Task(st.getTitle(), st.getStartDate(), st.getEndDate()) );
+                series.add( new Task(st.getTitle(), dateFromLocalDate(st.getStartDate()), dateFromLocalDate(st.getEndDate())) );
             }
         }
 
@@ -90,6 +91,11 @@ public class GanttChartDatasetFactory {
             getAllSubtasks(st, subtasks);
         }
         return subtasks;
+    }
+
+    private static Date dateFromLocalDate(LocalDate localDate)
+    {
+        return Date.from(localDate.atStartOfDay().toInstant(ZoneOffset.UTC));
     }
 
 }

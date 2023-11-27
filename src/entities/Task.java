@@ -1,9 +1,10 @@
 package entities;
 
 
+import java.time.LocalDate;
 import java.util.*;
 
-public class Task implements Interface.Task, Comparable<Task> {
+public class Task implements Comparable<Task> {
 
 
     //region private members
@@ -15,14 +16,17 @@ public class Task implements Interface.Task, Comparable<Task> {
     private List<Object> assignees;
     private List<Object> resources;
 
-    Date startDate;
-    Date endDate;
-    //resources
-    //todo okay but how --some container
-
     private boolean completed;
 
     private String title;
+
+    private LocalDate startDate;
+
+    private LocalDate endDate;
+
+    private LocalDate actualStartDate;
+
+    private LocalDate actualEndDate;
 
     //endregion
 
@@ -77,16 +81,13 @@ public class Task implements Interface.Task, Comparable<Task> {
         return title;
     }
 
-    @Override
-    public Date getStartDate() {
-        return startDate;
-    }
+    public LocalDate getStartDate() { return startDate; }
 
-    @Override
-    public Date getEndDate() {
-        return endDate;
-    }
+    public LocalDate getEndDate() { return endDate; }
 
+    public LocalDate getActualStartDate() { return actualStartDate; }
+
+    public LocalDate getActualEndDate() { return actualEndDate; }
     //endregion
 
 
@@ -122,22 +123,19 @@ public class Task implements Interface.Task, Comparable<Task> {
         this.completed = completed;
     }
 
-    /**
-     *
-     * @param startDate, java.util.Date. This is not equivalent to the java.sql.Date
-     */
-    public void setStartDate(Date startDate) {
-        this.startDate = startDate;
+    public void setStartDate(LocalDate d) {
+        startDate = d;
     }
 
-    /**
-     *
-     * @param endDate java.util.Date. This is not equivalent to java.sql.Date
-     */
-    public void setEndDate(Date endDate) {
-        this.endDate = endDate;
+    public void setEndDate(LocalDate d) {
+        endDate = d;
     }
 
+    public void setActualStartDate(LocalDate d) {
+        actualStartDate = d;
+    }
+
+    public void setActualEndDate(LocalDate d) { actualEndDate = d; }
     //endregion
 
     //methods to remove a subtask
@@ -158,7 +156,9 @@ public class Task implements Interface.Task, Comparable<Task> {
         return removeSubTask(t.taskID);
     }
 
-
+    public void removeMember(int memberToRemove) {
+        getAssignees().remove(memberToRemove);
+    }
 
     //endregion
 
