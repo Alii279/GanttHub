@@ -1,6 +1,8 @@
 package entities;
 
 
+import container.TaskContainer;
+
 import java.time.LocalDate;
 import java.util.*;
 
@@ -17,19 +19,13 @@ public class Task {
     private List<Object> resources;
     //resources
     //todo okay but how --some container
-
     private boolean completed;
-
     private String title;
-
     private LocalDate startDate;
-
     private LocalDate endDate;
-
     private LocalDate actualStartDate;
-
     private LocalDate actualEndDate;
-
+    private ArrayList<Integer> dependencies;
     //endregion
 
     //region Constructor
@@ -45,7 +41,7 @@ public class Task {
         subTasks = new Hashtable<>();
         assignees = new ArrayList<>();
         resources = new ArrayList<>();
-
+        dependencies = new ArrayList<>();
     }
 
     public Task()
@@ -90,6 +86,9 @@ public class Task {
     public LocalDate getActualStartDate() { return actualStartDate; }
 
     public LocalDate getActualEndDate() { return actualEndDate; }
+    public ArrayList<Integer> getDependencies() {
+        return dependencies;
+    }
     //endregion
 
 
@@ -138,6 +137,10 @@ public class Task {
     }
 
     public void setActualEndDate(LocalDate d) { actualEndDate = d; }
+
+    public void setDependencies(int id) {
+        dependencies.add(id);
+    }
     //endregion
 
     //methods to remove a subtask
@@ -162,6 +165,9 @@ public class Task {
         getAssignees().remove(memberToRemove);
     }
 
+    public void removeDependency(int dependencyToRemove) {
+        dependencies.remove(dependencyToRemove);
+    }
     //endregion
 
 
