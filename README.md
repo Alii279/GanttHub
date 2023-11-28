@@ -80,13 +80,14 @@ Email: gantthub23@gmail.com
 
 ## Authors and acknowledgment
 We extend our sincere appreciation to the individuals whose contributions have played a crucial role in the development of this project:
+```
 # Marcus K
 Student developer and tester
 # John M
 Student developer and tester
 # Ali A
 Student developer and tester
-
+```
 
 ## License
 For open source projects, say how it is licensed.
