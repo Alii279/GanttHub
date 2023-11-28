@@ -25,7 +25,7 @@ public class editDependencies {
         });
         dependencyOptions.add(addDependency);
         //Area for removing a dependency
-        JLabel removeLabel = new JLabel("Enter task ID to remove as dependency:");
+        JLabel removeLabel = new JLabel("Enter position of task to remove (0 for first):");
         dependencyOptions.add(removeLabel);
         JTextField removeMembers = new JTextField(20);
         removeMembers.addActionListener(e -> {
