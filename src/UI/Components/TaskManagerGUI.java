@@ -21,13 +21,10 @@ public class TaskManagerGUI {
     private JTextField priorityField;
     private JTextArea descriptionArea;
     private JTextArea memberTextArea;
-<<<<<<< src/UI/Components/TaskManagerGUI.java
     private JTextArea subTaskTextArea;
     private JProgressBar progress;
-=======
 
     private JButton openResourceFrameBtn;
->>>>>>> src/UI/Components/TaskManagerGUI.java
     private int option;
 
     // hold the amount of finished tasks in the taskList
@@ -126,12 +123,11 @@ public class TaskManagerGUI {
         removeButton.addActionListener(e -> executeCommand(1));
         taskOptionsArea.add(removeButton);
 
-<<<<<<< src/UI/Components/TaskManagerGUI.java
         // add the subtask to the task in the taskList
         JButton subTaskButton = new JButton("Add Subtask");
         subTaskButton.addActionListener(e -> executeCommand(4));
         taskOptionsArea.add(subTaskButton);
-=======
+
         //maybe put this somewhere else
         openResourceFrameBtn = new JButton("Add Resource to Project");
         openResourceFrameBtn.addActionListener( e ->
@@ -155,31 +151,23 @@ public class TaskManagerGUI {
         });
         
         taskOptionsArea.add(openResourceFrameBtn);
->>>>>>> src/UI/Components/TaskManagerGUI.java
     }
 
     /**
      * prints a complete list of all tasks. Make sure to use this every time a task is updated
      */
-<<<<<<< src/UI/Components/TaskManagerGUI.java
     public void updateTaskList() {
         taskTextArea.setText("");
         int progress1 = (int) getProgress();
 
         for (Task t:TaskContainer.getInstance().getTasks()) {
-=======
-    private void updateTaskList() {
-        for (Task t:taskList) {
->>>>>>> src/UI/Components/TaskManagerGUI.java
             taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
                     + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
                     t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks() + "\n\n");
         }
-<<<<<<< src/UI/Components/TaskManagerGUI.java
 
         progress.setValue(progress1);
 
-=======
     }
 
     private void updateProjectInfoTaskDisplay()
@@ -212,7 +200,6 @@ public class TaskManagerGUI {
         updateProjectInfoTaskDisplay();
         updateResourcesTextDisplay();
         updateTaskList();
->>>>>>> src/UI/Components/TaskManagerGUI.java
         frame.pack();
     }
 
