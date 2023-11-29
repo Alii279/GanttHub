@@ -1,17 +1,18 @@
 # GanttHub App
 
 
-## Add your files
+## Create a task
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+1. Enter a descriptive title for your task, providing a quick overview of what the task is about.
+2. Optionally, Assign a priority level to the task by entering a numerical value. A priority of 1 represents the highest priority, and as the number increases, the priority decreases.
 
-```
-cd existing_repo
-git remote add origin https://git.cs.usask.ca/mpk467/cmpt370.git
-git branch -M main
-git push -uf origin main
-```
+3. Optionally, Provide a detailed description of the task, including any necessary information, requirements, or context that will help team members understand what needs to be done.
+
+4. Optionally, assign team members to the task. This indicates who is responsible for completing the task. Assigning members helps in task delegation and clarifies roles within the team!
+
+5. Once you have filled in the necessary information, click the "Add Task" button
+
+![How to Add Task](https://git.cs.usask.ca/mpk467/cmpt370/addTask.png)
 
 ## Integrate with your tools
 
@@ -55,7 +56,7 @@ You can Visualize your project and see a Gantt Chart of your tasks!
 On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
 
 ## Visuals
-![How to Add Task](https://git.cs.usask.ca/mpk467/cmpt370/addTask.png)
+![How to create a gantt chart](https://git.cs.usask.ca/mpk467/cmpt370/-/blob/%234/removeTask_and_create_Gant.png)
 
 ## Installation
 Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
@@ -70,8 +71,8 @@ If you have any questions, email us at gantthub23@gmail.com
 We want to open beta testing to a wider user base and collect feedbacks to enhance your experience!
 
 ## Contributing
-Become one of us! Volunteer to test our app and suggest new fetures for the app!
-Email: gantthub23@gmail.com 
+Become one of us! Volunteer to test our app and suggest new features for the app!
+Email gantthub23@gmail.com if interested.
 
 ## Authors and acknowledgment
 We extend our sincere appreciation to the individuals whose contributions have played a crucial role in the development of this project:
@@ -86,6 +87,3 @@ Student developer and tester
 
 ## License
 For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
