@@ -27,6 +27,7 @@ public class editDate extends Command{
                 t.setStartDate(LocalDate.parse(estStartDateField.getText()));
                 checkDates(t, alertField);
             } catch (DateTimeException d) {
+                alertField.setText("Invalid date format");
             }
             taskManagerGUI.updateTextDisplay();
         });
@@ -40,6 +41,7 @@ public class editDate extends Command{
                 t.setEndDate(LocalDate.parse(estEndDateField.getText()));
                 checkDates(t, alertField);
             } catch (DateTimeException d) {
+                alertField.setText("Invalid date format");
             }
             taskManagerGUI.updateTextDisplay();
         });
@@ -53,6 +55,7 @@ public class editDate extends Command{
                 t.setActualStartDate(LocalDate.parse(actStartDateField.getText()));
                 checkDates(t, alertField);
             } catch (DateTimeException d) {
+                alertField.setText("Invalid date format");
             }
             taskManagerGUI.updateTextDisplay();
         });
@@ -66,6 +69,7 @@ public class editDate extends Command{
                 t.setActualEndDate(LocalDate.parse(actEndDateField.getText()));
                 checkDates(t, alertField);
             } catch (DateTimeException d) {
+                alertField.setText("Invalid date format");
             }
             taskManagerGUI.updateTextDisplay();
         });
