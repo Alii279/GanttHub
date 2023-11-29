@@ -108,11 +108,6 @@ public class Task {
         assignees.add(member);
     }
 
-    public void setSubTasks(int index, String subtask) {
-        Task subT = new Task();
-        subT.setTitle(subtask);
-        this.subTasks.put(index, subT);
-    }
 
     public void setTitle(String title) {
         this.title = title;
@@ -168,7 +163,14 @@ public class Task {
         //test adding a member
         a.setAssignees("Anonymous member");
         if (!a.assignees.get(0).equals("Anonymous member"))
-            System.out.println("Error in setDescription: task was not assigned a description");
+            System.out.println("Error in setAssignees: member Isn't in the task");
+
+        a.setAssignees("Test");
+        a.setAssignees("third member");
+        if (!a.assignees.get(1).equals("Test")) System.out.println("Error in setAssignees: member Isn't in the task");
+        if (!a.assignees.get(2).equals("third member")) System.out.println("Error in setAssignees: member Isn't in the task");
+
+
 
         //test adding a description
         a.setDescription("Make Bread");
@@ -187,6 +189,7 @@ public class Task {
         if (!a.subTasks.isEmpty())
             System.out.println("Error in removeSubTask: task was not removed");
 
+        System.out.println("***** Testing Complete *****");
     }
     //endregion
 }
