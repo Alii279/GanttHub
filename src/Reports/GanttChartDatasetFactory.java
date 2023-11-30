@@ -118,7 +118,7 @@ public class GanttChartDatasetFactory {
     {
         List<entities.Task> subtasks = new LinkedList<>();
 
-        for ( entities.Task st : task.getSubTasks().values() )
+        for ( entities.Task st : task.getSubTaskMap().values() )
         {
             getAllSubtasks(st, subtasks);
         }
@@ -129,7 +129,7 @@ public class GanttChartDatasetFactory {
     private static List<entities.Task> getAllSubtasks(entities.Task task, List<entities.Task> subtasks)
     {
         subtasks.add(task);
-        for ( entities.Task st : task.getSubTasks().values() )
+        for ( entities.Task st : task.getSubTaskMap().values() )
         {
             getAllSubtasks(st, subtasks);
         }
