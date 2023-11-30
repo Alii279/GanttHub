@@ -102,7 +102,7 @@ public class TaskManagerGUI {
         optionField.addActionListener(e -> {
             try {
                 option = Integer.parseInt(optionField.getText());
-                if (option >= TaskContainer.getInstance().size()) {
+                if (option > TaskContainer.getInstance().size()) {
                     option = TaskContainer.getInstance().size() - 1;
                 }
             } catch (NumberFormatException n) {
@@ -230,29 +230,32 @@ public class TaskManagerGUI {
         Command c = new Command() {
             @Override
             public void execute(TaskManagerGUI taskManagerGUI, Task t) {
-                // add a task
-                if(commandNumber == 0) {
-                    addTask a = new addTask();
-                    a.execute(taskManagerGUI, null);
+                if (t != null){
+                    // add a task
+                    if(commandNumber == 0) {
+                        addTask a = new addTask();
+                        a.execute(taskManagerGUI, null);
+                    }
+                    // remove a task
+                    else if (commandNumber == 1) {
+                        removeTask r = new removeTask();
+                        r.execute(taskManagerGUI, option);
+                    }
+                    else if (commandNumber == 2) {
+                        checkTask(t);
+                    }
+                    // edit member
+                    else if (commandNumber == 3) {
+                        editMember e = new editMember();
+                        e.execute(taskManagerGUI, t);
+                    }
+                    // add a subtask
+                    else if (commandNumber == 4){
+                        addSubtask addS = new addSubtask();
+                        addS.execute(taskManagerGUI, t);
+                    }
                 }
-                // remove a task
-                else if (commandNumber == 1) {
-                    removeTask r = new removeTask();
-                    r.execute(taskManagerGUI, option);
-                }
-                else if (commandNumber == 2) {
-                    checkTask(t);
-                }
-                // edit member
-                else if (commandNumber == 3) {
-                    editMember e = new editMember();
-                    e.execute(taskManagerGUI, t);
-                }
-                // add a subtask
-                else if (commandNumber == 4){
-                    addSubtask addS = new addSubtask();
-                    addS.execute(taskManagerGUI, t);
-                }
+                else System.out.println("task is empty!");
             }
         };
         try {
