@@ -27,7 +27,6 @@ public class Task {
     public Task(String title, String description, int priority) {
 
         this.taskID = taskCount;
-        taskCount++;
 
         this.title = title;
         this.description = description;
@@ -94,10 +93,9 @@ public class Task {
         this.priority = priority;
     }
 
-    public Task addSubTask(Task t)
+    public void addSubTask(Task t)
     {
         subTasks.put(t.taskID, t);
-        return t;
     }
 
     public void setTaskID(int id) {
@@ -115,6 +113,10 @@ public class Task {
 
     public void setCompleted(boolean completed) {
         this.completed = completed;
+    }
+
+    public void setSubTasks(int index, String subTask) {
+        this.subTasks.put(index, new Task (subTask, "", 1));
     }
 
     //endregion
@@ -138,6 +140,14 @@ public class Task {
     }
 
 
+
+    //endregion
+
+    // methods to edit variables
+
+    public void incrementtaskCount(){
+        taskCount++;
+    }
 
     //endregion
 
