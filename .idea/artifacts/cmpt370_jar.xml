@@ -1,0 +1,10 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="cmpt370:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/cmpt370_jar</output-path>
+    <root id="archive" name="cmpt370.jar">
+      <element id="module-output" name="cmpt370" />
+      <element id="extracted-dir" path="$PROJECT_DIR$/external-jar/jcommon-1.0.23.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$PROJECT_DIR$/external-jar/jfreechart-2.0.0-SNAPSHOT.jar" path-in-jar="/" />
+    </root>
+  </artifact>
+</component>
