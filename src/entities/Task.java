@@ -30,8 +30,7 @@ public class Task implements Comparable<Task> {
     //region Constructor
     public Task(String title, String description, int priority) {
 
-        this.taskID = taskCount; //must check that TaskID is unique
-        taskCount++;
+        this.taskID = taskCount;
 
         this.title = title;
         this.description = description;
@@ -56,7 +55,15 @@ public class Task implements Comparable<Task> {
         return description;
     }
 
-    public Map<Integer, Task> getSubTasks() {
+    public List<String> getSubTaskList() {
+        Collection<Task> subValues= subTasks.values();
+        List<String> subTs = new ArrayList<>();
+        for (Task subT : subValues){
+            subTs.add(subT.getTitle());
+        }
+        return subTs;
+        }
+    public Map<Integer, Task> getSubTaskMap() {
         return subTasks;
     }
 
@@ -77,6 +84,8 @@ public class Task implements Comparable<Task> {
     public String getTitle() {
         return title;
     }
+
+    public int getSubTasksSize(){return subTasks.size();}
 
     public LocalDate getStartDate() { return startDate; }
 
@@ -101,10 +110,9 @@ public class Task implements Comparable<Task> {
         this.priority = priority;
     }
 
-    public Task addSubTask(Task t)
+    public void addSubTask(Task t)
     {
         subTasks.put(t.taskID, t);
-        return t;
     }
 
     public void setTaskID(int id) {
@@ -115,12 +123,17 @@ public class Task implements Comparable<Task> {
         assignees.add(member);
     }
 
+
     public void setTitle(String title) {
         this.title = title;
     }
 
     public void setCompleted(boolean completed) {
         this.completed = completed;
+    }
+
+    public void setSubTasks(int index, String subTask) {
+        this.subTasks.put(index, new Task (subTask, "", 1));
     }
 
     public void setStartDate(LocalDate d) {
@@ -169,6 +182,14 @@ public class Task implements Comparable<Task> {
     }
     //endregion
 
+    // methods to edit variables
+
+    public void incrementtaskCount(){
+        taskCount++;
+    }
+
+    //endregion
+
 
     //region Testing
     public static void main(String[] args) {
@@ -191,7 +212,14 @@ public class Task implements Comparable<Task> {
         //test adding a member
         a.setAssignees("Anonymous member");
         if (!a.assignees.get(0).equals("Anonymous member"))
-            System.out.println("Error in setDescription: task was not assigned a description");
+            System.out.println("Error in setAssignees: member Isn't in the task");
+
+        a.setAssignees("Test");
+        a.setAssignees("third member");
+        if (!a.assignees.get(1).equals("Test")) System.out.println("Error in setAssignees: member Isn't in the task");
+        if (!a.assignees.get(2).equals("third member")) System.out.println("Error in setAssignees: member Isn't in the task");
+
+
 
         //test adding a description
         a.setDescription("Make Bread");
@@ -210,6 +238,7 @@ public class Task implements Comparable<Task> {
         if (!a.subTasks.isEmpty())
             System.out.println("Error in removeSubTask: task was not removed");
 
+        System.out.println("***** Testing Complete *****");
     }
 
     //endregion

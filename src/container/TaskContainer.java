@@ -21,6 +21,8 @@ public class TaskContainer {
     }
 
     Map<Integer, Task> tasks;
+    // saves the IDs of the removed tasks
+    ArrayList<Integer> removedIDs = new ArrayList<>();
 
 
     private TaskContainer() {
@@ -29,6 +31,10 @@ public class TaskContainer {
 
     public Task addTask(Task t){
         tasks.put(t.getTaskID(), t);
+        if (removedIDs.size() != 0){
+            t.setTaskID(removedIDs.get(0));
+            removedIDs.remove(0);
+        }
         return t;
     }
 
@@ -41,6 +47,7 @@ public class TaskContainer {
         {
             tasks.remove(subID);
         }
+        if (subID < tasks.size()) removedIDs.add(subID);
         return t;
     }
 

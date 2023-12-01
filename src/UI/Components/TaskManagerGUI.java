@@ -13,6 +13,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.time.LocalDate;
+
 
 
 public class TaskManagerGUI {
@@ -26,6 +28,7 @@ public class TaskManagerGUI {
     private JTextArea memberTextArea;
     private JTextArea subTaskTextArea;
     private JProgressBar progress;
+
     private JButton openResourceFrameBtn;
     private int option;
     private JButton openGanttChart;
