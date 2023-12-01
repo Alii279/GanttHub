@@ -14,6 +14,8 @@ public class editDate extends Command{
     @Override
     public void execute(TaskManagerGUI taskManagerGUI, Task t) {
         JFrame frame = new JFrame("Edit Date");
+        JTextField alertField = new JTextField();
+        alertField.setText("");
         JPanel dateOptions = new JPanel();
         //Area for adding estimated start and end dates
         JLabel estStartDate = new JLabel("Enter dates in YYYY-MM-DD format, and press enter to confirm. " +
@@ -23,7 +25,9 @@ public class editDate extends Command{
         estStartDateField.addActionListener(e -> {
             try {
                 t.setStartDate(LocalDate.parse(estStartDateField.getText()));
+                checkDates(t, alertField);
             } catch (DateTimeException d) {
+                alertField.setText("Invalid date format");
             }
             taskManagerGUI.updateTextDisplay();
         });
@@ -35,7 +39,9 @@ public class editDate extends Command{
         estEndDateField.addActionListener(e -> {
             try {
                 t.setEndDate(LocalDate.parse(estEndDateField.getText()));
+                checkDates(t, alertField);
             } catch (DateTimeException d) {
+                alertField.setText("Invalid date format");
             }
             taskManagerGUI.updateTextDisplay();
         });
@@ -47,7 +53,9 @@ public class editDate extends Command{
         actStartDateField.addActionListener(e -> {
             try {
                 t.setActualStartDate(LocalDate.parse(actStartDateField.getText()));
+                checkDates(t, alertField);
             } catch (DateTimeException d) {
+                alertField.setText("Invalid date format");
             }
             taskManagerGUI.updateTextDisplay();
         });
@@ -59,13 +67,35 @@ public class editDate extends Command{
         actEndDateField.addActionListener(e -> {
             try {
                 t.setActualEndDate(LocalDate.parse(actEndDateField.getText()));
+                checkDates(t, alertField);
             } catch (DateTimeException d) {
+                alertField.setText("Invalid date format");
             }
             taskManagerGUI.updateTextDisplay();
         });
         dateOptions.add(actEndDateField);
         frame.add(dateOptions, BorderLayout.SOUTH);
+        frame.add(alertField);
         frame.pack();
         frame.setVisible(true);
+    }
+
+    /**
+     * Helper method for validating if end date is before start date
+     * @param t the task with dates to be compared
+     * @param alertField the text field to output text to
+     */
+    private void checkDates(Task t, JTextField alertField) {
+        if (t.getActualEndDate().isBefore(t.getActualStartDate())) {
+            alertField.setText("Error: actual end date is before actual start date");
+            t.setActualEndDate(t.getActualStartDate());
+        }
+        else if (t.getEndDate().isBefore(t.getStartDate())) {
+            alertField.setText("Error: estimated end date is before estimated start date");
+            t.setEndDate(t.getStartDate());
+        }
+        else {
+            alertField.setText("");
+        }
     }
 }

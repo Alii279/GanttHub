@@ -1,11 +1,12 @@
 package UI.Components;
-import UI.Charts.GanttChartDemo;
+
 import UI.Charts.GanttChartFrame;
 import commands.*;
 import container.ResourceContainer;
 import container.TaskContainer;
 import entities.Resource;
 import entities.Task;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -13,6 +14,7 @@ import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.time.LocalDate;
+
 
 
 public class TaskManagerGUI {
@@ -301,7 +303,7 @@ public class TaskManagerGUI {
             }
         };
         try {
-            c.execute(this, TaskContainer.getInstance().getTasks().get(option));
+            c.execute(this, TaskContainer.getInstance().getTask(option));
         } catch (IndexOutOfBoundsException e) {
             c.execute(this, null);
         }
