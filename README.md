@@ -14,8 +14,18 @@
 To Rebuild the .jar executable open project in Intellij by right clicking "cmpt370.iml" -> "Open with" and select Intellij. Once the project has been opened in the Intellij IDE, navigate to the top menu bar and then select "Build"->"Build Artifacts"->"cmpt370:jar"->"Build".
 The newly compiled exectuable is located in "out/artifacts/cmpt370_jar."
 
-## Create a task
+## Main Menu 
+On the main menu screen, there are two buttons. First one goes to projects, which you can use to manage tasks.
+The second button is for resources, which you can add to a project task.
 
+## Projects window
+At the top are the task options. These will be used to edit a task after it is made.
+
+The middle section displays all tasks you have made.
+
+Finally, the bottom section creates a task for the project. 
+## Create a task (Bottom of projects window)
+At the bottom of the projects window is a bar with fields for entering text. 
 1. Enter a descriptive title for your task, providing a quick overview of what the task is about.
 2. Optionally, Assign a priority level to the task by entering a numerical value. A priority of 1 represents the highest priority, and as the number increases, the priority decreases.
 
@@ -27,6 +37,44 @@ The newly compiled exectuable is located in "out/artifacts/cmpt370_jar."
 
 ![How to Add Task](https://git.cs.usask.ca/mpk467/cmpt370/addTask.png)
 
+## Task options (Top of projects window) 
+The "Select Task ID number" text field allows you to select which task you want to edit. Simply type the ID of the task you want to select, shown in the ID field of a task, and press enter. 
+
+The checkbox "Complete this task" allows you to set a task to completed. This can only be done after all task dependencies are also complete. Clicking this will complete a task, setting the actual completed date to today's date. Unchecking it will uncomplete a task.
+
+The "Members" button allows you to edit project members. Selecting this will create a new text window. You can exit this window by clicking the "X" button on the top right.
+
+    1. "Add a member" adds a member to the members field of the selected task.
+    2. "Position of member to remove" removes the member in the position specified.
+
+The "Dependencies" button allows you to specify which tasks are dependent on other tasks.
+
+    1. "Add a task ID" creates a new dependency in the dependencies field, which is the task of the specified ID. 
+    2. "Enter position of task to remove" removes the dependency at the position specified.
+
+The 
+## Create a resource (Second button, or the "Add Resource to Project" in Projects)
+1. Enter a name for the resource
+
+2. Enter the total budget (in dollars) for the resource
+
+3. Enter the cost per hour for the resource
+
+4. Enter a description for the resource
+
+5. Click "Add Resource to Project". This adds the resource to the entire project.
+
+
+
+
+
+
+# Editing this README
+
+When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
+
+## Suggestions for a good README
+Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
 
 ## GanttHub
 GanntHub is your lightweight project managment app.
