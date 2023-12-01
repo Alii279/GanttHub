@@ -1,11 +1,12 @@
 package UI.Components;
-import UI.Charts.GanttChartDemo;
+
 import UI.Charts.GanttChartFrame;
 import commands.*;
 import container.ResourceContainer;
 import container.TaskContainer;
 import entities.Resource;
 import entities.Task;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -13,9 +14,9 @@ import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
+
 public class TaskManagerGUI {
     //Instance Variables
-    private ArrayList<Task> taskList;
     private JTextArea taskTextArea;
     private JPanel taskOptionsArea;
     private JFrame frame;
@@ -23,26 +24,34 @@ public class TaskManagerGUI {
     private JTextField priorityField;
     private JTextArea descriptionArea;
     private JTextArea memberTextArea;
-    private int option;
+    private JTextArea subTaskTextArea;
+    private JProgressBar progress;
     private JButton openResourceFrameBtn;
+    private int option;
     private JButton openGanttChart;
 
+    // hold the amount of finished tasks in the taskList
+    private int trueTasks;
     /**
      * Constructor for the task manager
      * Creates areas for showing tasks and adding them
      */
     public TaskManagerGUI() {
-        taskList = TaskContainer.getInstance().getTasks();
         taskOptionsArea = new JPanel();
 
         frame = new JFrame("Task Manager");
         frame.setLayout(new BorderLayout());
+        frame.setSize(420, 420);
+
 
         taskTextArea = new JTextArea(30, 40);
         taskTextArea.setEditable(false);
+
+        // scroll through tasks:
         JScrollPane scrollPane = new JScrollPane(taskTextArea);
         frame.add(scrollPane, BorderLayout.CENTER);
 
+        // ask for title of the task
         JPanel inputPanel = new JPanel();
         titleField = new JTextField(18);
         inputPanel.add(new JLabel("Title:"));
@@ -52,17 +61,31 @@ public class TaskManagerGUI {
         inputPanel.add(new JLabel("Priority:"));
         inputPanel.add(priorityField);
 
-        descriptionArea = new JTextArea(5, 18);
+        // add description of a task (optional)
+        descriptionArea = new JTextArea(5, 20);
         inputPanel.add(new JLabel("Description:"));
         inputPanel.add(descriptionArea);
 
-        memberTextArea = new JTextArea(5, 18);
+        // assign members to the task
+        memberTextArea = new JTextArea(5, 20);
         inputPanel.add(new JLabel("Members:"));
         inputPanel.add(memberTextArea);;
+
+        // add subtasks to the task
+        subTaskTextArea = new JTextArea(5, 20);
+        inputPanel.add(new JLabel("SubTasks:"));
+        inputPanel.add(subTaskTextArea);
 
         JButton addButton = new JButton("Add Task");
         addButton.addActionListener(e -> executeCommand(0));
         inputPanel.add(addButton);
+
+        // progress of the user:
+        progress = new JProgressBar(0, 100);
+
+        progress.setBounds(0, 0, 420, 50);
+        progress.setStringPainted(true);
+        inputPanel.add(progress);
 
         frame.add(inputPanel, BorderLayout.SOUTH);
         frame.add(taskOptionsArea, BorderLayout.NORTH);
@@ -81,8 +104,8 @@ public class TaskManagerGUI {
         optionField.addActionListener(e -> {
             try {
                 option = Integer.parseInt(optionField.getText());
-                if (option >= taskList.size()) {
-                    option = taskList.size() - 1;
+                if (option > TaskContainer.getInstance().size()) {
+                    option = TaskContainer.getInstance().size() - 1;
                 }
             } catch (NumberFormatException n) {
                 option = 0;
@@ -99,7 +122,7 @@ public class TaskManagerGUI {
         taskOptionsArea.add(editMemberButton);
 
         JButton dependencyButton = new JButton("Dependencies");
-        dependencyButton.addActionListener(e -> executeCommand(4));
+        dependencyButton.addActionListener(e -> executeCommand(5));
         taskOptionsArea.add(dependencyButton);
 
         JButton editDateButton = new JButton("Date");
@@ -110,6 +133,12 @@ public class TaskManagerGUI {
         removeButton.addActionListener(e -> executeCommand(1));
         taskOptionsArea.add(removeButton);
 
+        // add the subtask to the task in the taskList
+        JButton subTaskButton = new JButton("Add Subtask");
+        subTaskButton.addActionListener(e -> executeCommand(4));
+        taskOptionsArea.add(subTaskButton);
+
+  
         openGanttChart = new JButton("Create Project Gantt Chart");
         openGanttChart.addActionListener(new ActionListener() {
             @Override
@@ -152,14 +181,19 @@ public class TaskManagerGUI {
      */
     public void updateTaskList() {
         taskTextArea.setText("");
-        for (Task t:taskList) {
+        int progress1 = (int) getProgress();
+
+        for (Task t:TaskContainer.getInstance().getTasks()) {
             taskTextArea.append("Is task completed: " + t.status() + "\nTask: " + t.getTitle()
                     + "\nID: " + t.getTaskID() + "\nDescription: " + t.getDescription() + "\nMembers: " +
-                    t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTasks()
+                    t.getAssignees() + "\nPriority: " + t.getPriority() + "\nSubtasks: " + t.getSubTaskList()
                     + "\nEstimated start and end dates: " + t.getStartDate() + " to " + t.getEndDate()
                     + "\nActual start and end dates: " + t.getActualStartDate() + " to " + t.getActualEndDate()
                     + "\nDependencies: " + t.getDependencies() + "\n\n");
         }
+
+        progress.setValue(progress1);
+
     }
 
 
@@ -190,21 +224,25 @@ public class TaskManagerGUI {
         frame.pack();
     }
 
-    /**
-     * Marks a task as completed, checking if all dependencies are done first
-     * @param t task to be completed
-     */
+
     public void checkTask(Task t) {
-        if (checkDependencies(t)) {
+        if ( checkDependencies(t))
+        {
             t.setCompleted(!t.status());
         }
-        if(t.status()) {
+        if (t.status()){
+            trueTasks--;
             t.setActualEndDate(LocalDate.now());
         }
-        else {
-            t.setActualEndDate(null);
+        else{
+            trueTasks++;
         }
-        updateTaskList();
+
+        updateTextDisplay();
+    }
+
+    public double getProgress(){
+        return ((double) (trueTasks)/(double)TaskContainer.getInstance().size())*100;
     }
 
     /**
@@ -226,38 +264,47 @@ public class TaskManagerGUI {
         Command c = new Command() {
             @Override
             public void execute(TaskManagerGUI taskManagerGUI, Task t) {
+                // add a task
                 if(commandNumber == 0) {
                     addTask a = new addTask();
                     a.execute(taskManagerGUI, null);
                 }
+                // remove a task
                 else if (commandNumber == 1) {
                     removeTask r = new removeTask();
-                    r.execute(taskManagerGUI, t);
+                    r.execute(taskManagerGUI, option);
                 }
                 else if (commandNumber == 2) {
                     checkTask(t);
                 }
+                // edit member
                 else if (commandNumber == 3) {
                     editMember e = new editMember();
                     e.execute(taskManagerGUI, t);
                 }
-                else if (commandNumber == 4) {
+                // add a subtask
+                else if (commandNumber == 4){
+                    addSubtask addS = new addSubtask();
+                    addS.execute(taskManagerGUI, t);
+                }
+
+                else if (commandNumber == 5) {
                     editDependencies e = new editDependencies();
                     e.execute(taskManagerGUI, t);
                 }
-                else {
+
+                else if (commandNumber == 9) {
                     editDate e = new editDate();
                     e.execute(taskManagerGUI, t);
                 }
             }
         };
         try {
-            c.execute(this, (Task) taskList.get(option));
+            c.execute(this, TaskContainer.getInstance().getTask(option));
         } catch (IndexOutOfBoundsException e) {
             c.execute(this, null);
         }
     }
-
     //Getter methods for the task fields
     public JTextField getTitleField() {
         return titleField;
@@ -275,9 +322,18 @@ public class TaskManagerGUI {
         return memberTextArea;
     }
 
+    public JTextArea getSubTaskTextArea(){return subTaskTextArea;}
+
     public void addTaskToContainer(Task t){
         TaskContainer.getInstance().addTask(t);
-        taskList.add(t);
+    }
+
+    public int tasksSize(){
+        return TaskContainer.getInstance().size();
+    }
+
+    public void removeTaskFromContainer(int subID){
+        TaskContainer.getInstance().removeTask(subID);
     }
 
     public static void main(String[] args) {
