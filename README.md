@@ -1,8 +1,20 @@
 # GanttHub App
 
+Installing and running the app
+First, you 
 
-## Create a task
+## Main Menu 
+On the main menu screen, there are two buttons. First one goes to projects, which you can use to manage tasks.
+The second button is for resources, which you can add to a project task.
 
+## Projects window
+At the top are the task options. These will be used to edit a task after it is made.
+
+The middle section displays all tasks you have made.
+
+Finally, the bottom section creates a task for the project. 
+## Create a task (Bottom of projects window)
+At the bottom of the projects window is a bar with fields for entering text. 
 1. Enter a descriptive title for your task, providing a quick overview of what the task is about.
 2. Optionally, Assign a priority level to the task by entering a numerical value. A priority of 1 represents the highest priority, and as the number increases, the priority decreases.
 
@@ -13,6 +25,31 @@
 5. Once you have filled in the necessary information, click the "Add Task" button
 
 ![How to Add Task](https://git.cs.usask.ca/mpk467/cmpt370/addTask.png)
+
+## Task options (Top of projects window) 
+The "Select Task ID number" text field allows you to select which task you want to edit. Simply type the ID of the task you want to select, shown in the ID field of a task, and press enter. 
+
+The checkbox "Complete this task" allows you to set a task to completed. This can only be done after all task dependencies are also complete. Clicking this will complete a task, setting the actual completed date to today's date. Unchecking it will uncomplete a task.
+
+The "Members" button allows you to edit project members. Selecting this will create a new text window. You can exit this window by clicking the "X" button on the top right.
+
+    1. "Add a member" adds a member to the members field of the selected task.
+    2. "Position of member to remove" removes the member in the position specified.
+
+The 
+## Create a resource (Second button, or the "Add Resource to Project" in Projects)
+1. Enter a name for the resource
+
+2. Enter the total budget (in dollars) for the resource
+
+3. Enter the cost per hour for the resource
+
+4. Enter a description for the resource
+
+5. Click "Add Resource to Project". This adds the resource to the entire project.
+
+
+
 
 ## Integrate with your tools
 
