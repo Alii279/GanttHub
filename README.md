@@ -36,6 +36,11 @@ The "Members" button allows you to edit project members. Selecting this will cre
     1. "Add a member" adds a member to the members field of the selected task.
     2. "Position of member to remove" removes the member in the position specified.
 
+The "Dependencies" button allows you to specify which tasks are dependent on other tasks.
+
+    1. "Add a task ID" creates a new dependency in the dependencies field, which is the task of the specified ID. 
+    2. "Enter position of task to remove" removes the dependency at the position specified.
+
 The 
 ## Create a resource (Second button, or the "Add Resource to Project" in Projects)
 1. Enter a name for the resource
@@ -51,29 +56,7 @@ The
 
 
 
-## Integrate with your tools
 
-- [ ] [Set up project integrations](https://git.cs.usask.ca/mpk467/cmpt370/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
 
 # Editing this README
 
@@ -89,9 +72,6 @@ GanntHub is your user-friendly project managment app
 Designed to empower your team, GanttHub provides interface for adding, editing, and prioritizing tasks.
 You can Visualize your project and see a Gantt Chart of your tasks!
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
 ## Visuals
 ![How to create a gantt chart](https://git.cs.usask.ca/mpk467/cmpt370/-/blob/%234/removeTask_and_create_Gant.png)
 
@@ -101,15 +81,6 @@ Within a particular ecosystem, there may be a common way of installing things, s
 ## Usage
 Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-If you have any questions, email us at gantthub23@gmail.com
-
-## Roadmap
-We want to open beta testing to a wider user base and collect feedbacks to enhance your experience!
-
-## Contributing
-Become one of us! Volunteer to test our app and suggest new features for the app!
-Email gantthub23@gmail.com if interested.
 
 ## Authors and acknowledgment
 We extend our sincere appreciation to the individuals whose contributions have played a crucial role in the development of this project:
