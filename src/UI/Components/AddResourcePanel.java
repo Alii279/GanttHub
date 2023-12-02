@@ -47,8 +47,6 @@ public class AddResourcePanel extends JPanel {
     //region Initialization
     private void initialize()
     {
-        //set up textbox formats
-        NumberFormat costFormat = NumberFormat.getCurrencyInstance();
 
         nameTF = new JTextField(10);
         costTF = new JFormattedTextField(NumberFormat.getNumberInstance());
@@ -79,8 +77,8 @@ public class AddResourcePanel extends JPanel {
                                     new Resource(
                                             nameTF.getText(),
                                             AddResourcePanel.id,
-                                            Integer.valueOf(costTF.getText()),
-                                            Integer.valueOf(useCostTF.getText()),
+                                            ((Number)costTF.getValue()).intValue(),
+                                            ((Number)useCostTF.getValue()).intValue(),
                                             descriptionTA.getText()
                                     )
                             );

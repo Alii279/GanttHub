@@ -13,7 +13,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.time.LocalDate;
 
 
 
@@ -150,7 +149,7 @@ public class TaskManagerGUI {
                     GanttChartFrame gant = new GanttChartFrame("Gantt Chart");
                     gant.setSize(800, 400);
                     gant.setLocationRelativeTo(null);
-                    gant.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+                    gant.setDefaultCloseOperation(WindowConstants.HIDE_ON_CLOSE);
                     gant.setVisible(true);
                 });
             }

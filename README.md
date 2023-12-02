@@ -52,7 +52,7 @@ The "Dependencies" button allows you to specify which tasks are dependent on oth
     1. "Add a task ID" creates a new dependency in the dependencies field, which is the task of the specified ID. 
     2. "Enter position of task to remove" removes the dependency at the position specified.
 
-The 
+ 
 ## Create a resource (Second button, or the "Add Resource to Project" in Projects)
 1. Enter a name for the resource
 
@@ -64,17 +64,6 @@ The
 
 5. Click "Add Resource to Project". This adds the resource to the entire project.
 
-
-
-
-
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
 
 ## GanttHub
 GanntHub is your lightweight project managment app.
